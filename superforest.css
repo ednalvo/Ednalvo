@@ -1,0 +1,121 @@
+/* SUPERFOREST: an intentional, responsive visual layer over the original woodland identity. */
+:root{--sf-shadow:0 18px 48px rgba(32,34,28,.12);--sf-line:rgba(32,34,28,.14)}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{overflow-x:clip;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+img,svg,canvas,video{max-width:100%}
+img{height:auto}
+::selection{background:var(--green,#c8df78);color:var(--ink,#20221c)}
+:focus-visible{outline:3px solid var(--coral,#ff684b);outline-offset:4px}
+header{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+header.scrolled{box-shadow:0 10px 30px rgba(32,34,28,.10)}
+.hero{isolation:isolate}
+.hero-grid{gap:clamp(28px,5vw,76px);align-items:center}
+.hero-art{min-width:0;filter:drop-shadow(0 18px 22px rgba(32,34,28,.08))}
+.art-blob,.art-backdrop{transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .7s}
+.hero-art:hover .art-blob,.hero-art:hover .art-backdrop{transform:scale(1.035) rotate(-2deg);filter:saturate(1.12)}
+.btn,.social-link,.venture-card,.card,.offer-card,.level,.price-band{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background-color .22s ease}
+.btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;text-decoration:none}
+.btn:hover,.social-link:hover,.venture-card:hover,.card:hover,.offer-card:hover,.level:hover{transform:translateY(-3px)}
+.card,.venture-card,.offer-card,.level{box-shadow:0 4px 0 rgba(32,34,28,.035)}
+.card:hover,.venture-card:hover,.offer-card:hover,.level:hover{box-shadow:var(--sf-shadow)}
+/* The forest console is visible and usable on touch screens, not just decoration. */
+.dock{position:fixed;left:auto;right:14px;bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:9px;max-width:min(94vw,390px);z-index:45}
+.dock.open{padding:12px;background:rgba(246,240,230,.94);border:1px solid rgba(32,34,28,.12);border-radius:22px;box-shadow:0 18px 55px rgba(32,34,28,.2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.dock .hint{max-width:100%;white-space:normal;line-height:1.35;padding:9px 13px;background:var(--paper,#f6f0e6);box-shadow:2px 3px 0 var(--ink,#20221c)}
+.bar{gap:8px;max-width:100%}
+.bar button{min-height:40px;padding:9px 12px;box-shadow:2px 3px 0 var(--ink,#20221c);font-size:.78rem;line-height:1.15}
+.bar button:focus-visible,.more:focus-visible,.contact-chip:focus-visible{outline:3px solid var(--coral,#ff684b);outline-offset:3px}
+.more{max-width:100%;min-height:46px;padding:12px 17px;box-shadow:3px 4px 0 var(--ink,#20221c);letter-spacing:.01em}
+.contact-chip{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 15px;border:2px solid var(--ink,#20221c);border-radius:999px;text-decoration:none;font:700 .86rem var(--body,system-ui);box-shadow:2px 3px 0 var(--ink,#20221c);transition:transform .18s,box-shadow .18s;}
+.contact-chip:hover{transform:translateY(-2px);box-shadow:3px 5px 0 var(--ink,#20221c)}
+.contact-chip svg{width:20px;height:20px;flex:0 0 20px}
+.contact-chip.wa{background:var(--green,#c8df78);color:var(--ink,#20221c)}
+.contact-chip.telegram{background:#d9edf1;color:#163b49}
+/* Forest canvas gains a clear atmospheric treatment without changing its drawing logic. */
+.sky{pointer-events:none;contain:strict}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:clamp(70px,12vw,150px);z-index:-1;pointer-events:none;background:linear-gradient(0deg,rgba(143,171,76,.11),transparent);opacity:.9}
+.hero.night:after{background:linear-gradient(0deg,rgba(200,223,120,.09),transparent)}
+.vine{opacity:.82;filter:drop-shadow(0 2px 2px rgba(32,34,28,.08))}
+.wave{opacity:.92}
+@media(max-width:700px){
+ .hero{overflow:hidden}
+ .hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+ .hero-art{width:min(100%,430px);margin-inline:auto}
+ .dock{right:10px;bottom:max(10px,env(safe-area-inset-bottom));max-width:calc(100vw - 20px)}
+ .dock.open{width:min(390px,calc(100vw - 20px));box-sizing:border-box}
+ .bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ .bar button{min-width:0;white-space:normal}
+ .more{font-size:.82rem}
+ .contact-chip{min-height:42px;padding:9px 12px}
+ .hero-actions{flex-wrap:wrap}
+ .hero-actions .btn{max-width:100%}
+ .vine{display:none!important}
+ .wave{height:38px}
+}
+@media(min-width:701px){.dock.open{max-width:390px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Quiet bird control: the bird is the button, not a social-network link. */
+.contact-chip.bird-sound{width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;background:var(--coral,#ff684b);color:var(--ink,#20221c);cursor:pointer;appearance:none;-webkit-appearance:none}
+.contact-chip.bird-sound svg{width:25px;height:25px;flex:0 0 25px;overflow:visible}
+.contact-chip.bird-sound .sound-mark{opacity:1;transition:opacity .18s,transform .18s}
+.contact-chip.bird-sound.sound-off .sound-mark{opacity:0;transform:translateX(-2px)}
+.contact-chip.bird-sound.sound-off{background:var(--paper2,#ebe2d2);color:var(--muted,#625f55)}
+.contact-chip.bird-sound:active{transform:scale(.94)}
+
+/* 2027 woodland refinement: preserve the original palette, add depth rather than noise. */
+:root{--sf-forest:#334b2c;--sf-moss:#8fab4c;--sf-glass:rgba(246,240,230,.84)}
+body{background:var(--paper,#f6f0e6)}
+header{background:rgba(246,240,230,.88);border-bottom-color:rgba(32,34,28,.12)}
+.logo{transition:letter-spacing .25s ease}
+.logo:hover{letter-spacing:.015em}
+.hero{isolation:isolate;overflow:clip}
+.hero:before{content:"";position:absolute;z-index:-1;inset:4% -12% 2% 28%;border-radius:48% 0 0 52%;background:radial-gradient(ellipse at 58% 42%,rgba(200,223,120,.26),rgba(200,223,120,.08) 42%,transparent 72%);pointer-events:none}
+.hero .eyebrow{display:flex;align-items:center;gap:10px}
+.hero .eyebrow:before{content:"";width:26px;height:2px;background:var(--coral,#ff684b);display:inline-block}
+.hero h1{max-width:12ch;text-wrap:balance}
+.hero-copy{max-width:43ch}
+.photo-frame{box-shadow:12px 14px 0 var(--ink,#20221c),0 24px 55px rgba(32,34,28,.13)}
+.stamp{box-shadow:4px 5px 0 var(--ink,#20221c),0 10px 24px rgba(32,34,28,.12)}
+.floating-tag{max-width:min(75%,260px)}
+.what-i-do,.projects,.about,.contact,.offer{position:relative;isolation:isolate}
+.what-i-do:before,.projects:before,.about:before,.contact:before,.offer:before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(32,34,28,.18),transparent)}
+.card,.venture-card,.offer-card,.level{overflow:hidden;isolation:isolate}
+.card:before,.venture-card:before,.offer-card:before,.level:before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:5px;background:var(--green,#c8df78);transform:scaleX(.24);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.card:nth-child(2):before,.offer-card:nth-child(2):before{background:var(--coral,#ff684b)}
+.card:nth-child(3):before,.offer-card:nth-child(3):before{background:var(--yellow,#f5d35e)}
+.card:hover:before,.venture-card:hover:before,.offer-card:hover:before,.level:hover:before{transform:scaleX(1)}
+.card,.offer-card{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s}
+.card:hover,.offer-card:hover{transform:translateY(-5px)}
+.venture-card{background-image:radial-gradient(ellipse at 100% 0%,rgba(200,223,120,.12),transparent 54%)}
+.section-intro{max-width:62ch}
+.price-band,.cta-panel{box-shadow:0 18px 45px rgba(0,0,0,.10)}
+.dock{z-index:60}
+.dock.open{border-color:rgba(32,34,28,.18);background:rgba(246,240,230,.96)}
+.contact-chip.bird-sound{position:relative;box-shadow:2px 3px 0 var(--ink,#20221c),0 5px 16px rgba(32,34,28,.10)}
+.contact-chip.bird-sound:after{content:"";position:absolute;inset:-5px;border:1px solid currentColor;border-radius:50%;opacity:.18;pointer-events:none}
+.contact-chip.bird-sound.sound-off .sound-mark{opacity:0}
+.contact-chip.wa{box-shadow:2px 3px 0 var(--ink,#20221c),0 5px 16px rgba(32,34,28,.10)}
+/* Clear, thumb-friendly controls without a third social shortcut. */
+.dock .contact-chip{flex-shrink:0}
+.dock .bird-sound{order:2}
+.dock .wa{order:1}
+@media(min-width:920px){
+ .hero{padding-top:clamp(70px,8vw,112px);padding-bottom:clamp(66px,8vw,100px)}
+ .hero-grid{grid-template-columns:minmax(0,1.02fr) minmax(360px,.98fr)}
+ .hero-art{min-height:520px}
+ .what-i-do,.projects,.about,.contact,.offer{padding-top:clamp(76px,8vw,112px);padding-bottom:clamp(76px,8vw,112px)}
+ .card{min-height:250px;padding:clamp(25px,2.5vw,34px)}
+}
+@media(max-width:700px){
+ .hero:before{inset:0 -50% 12% 0;border-radius:0 0 48% 0;background:radial-gradient(ellipse at 65% 30%,rgba(200,223,120,.22),transparent 68%)}
+ .hero h1{font-size:clamp(2.85rem,13vw,4.3rem);max-width:11ch}
+ .hero-copy{font-size:1rem}
+ .photo-frame{box-shadow:7px 9px 0 var(--ink,#20221c),0 16px 35px rgba(32,34,28,.12)}
+ .stamp{width:82px;height:82px;right:-2px}
+ .floating-tag{left:0;bottom:3%;font-size:.68rem}
+ .what-i-do,.projects,.about,.contact,.offer{padding-block:58px}
+ .card,.offer-card{border-radius:18px}
+ .dock.open{padding:10px;border-radius:18px}
+}
+@media(hover:none){.card:hover,.venture-card:hover,.offer-card:hover,.level:hover{transform:none}}

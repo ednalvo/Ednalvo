@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f0e6">
+  <title>Ednalvo — Quer começar a falar inglês com confiança?</title>
+  <meta name="description" content="Aulas de inglês online ao vivo com Ednalvo. Ganha confiança, pratica a fala e usa o inglês na vida real. Baseado em Maputo, Moçambique.">
+  <link rel="canonical" href="https://ednalvo.com/aulas/">
+  <meta property="og:title" content="Ednalvo — Aprende a falar inglês com confiança">
+  <meta property="og:description" content="Aulas de inglês online ao vivo. Lições práticas, prática de conversação, materiais e apoio.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ednalvo.com/aulas/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Lilita+One&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --paper:#f6f0e6;--paper2:#ebe2d2;--ink:#20221c;--muted:#625f55;
+      --green:#c8df78;--green-dark:#263b2b;--coral:#ff684b;--yellow:#f5d35e;
+      --line:rgba(32,34,28,.18);--display:"Lilita One",Impact,sans-serif;
+      --body:"DM Sans",system-ui,sans-serif;--mono:"DM Mono",monospace;
+      --max:1160px;--radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.55;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+    button,a{-webkit-tap-highlight-color:transparent}
+    a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:4px}
+    .wrap{width:min(calc(100% - 40px),var(--max));margin-inline:auto}
+    .mono{font:500 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+    header{position:sticky;top:0;z-index:20;background:rgba(246,240,230,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .logo{font:2rem var(--display);letter-spacing:-.02em;line-height:1}
+    .logo i{font-style:normal;color:var(--coral)}
+    .navlinks{display:flex;align-items:center;gap:22px;font-size:.9rem;font-weight:700}
+    .navlinks a:not(.navcta):hover{color:#b8422c}
+    .nav-home{color:var(--muted)}
+    .lang-toggle{display:inline-flex;align-items:center;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--paper2)}
+    .lang-btn{background:transparent;border:0;padding:6px 12px;font:700 .78rem var(--body);cursor:pointer;display:inline-flex;align-items:center;gap:5px;color:var(--ink);transition:background .15s}
+    .lang-btn.active{background:var(--yellow)}
+    .navcta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:2px solid var(--ink);border-radius:999px;padding:13px 20px;font-weight:800;transition:transform .2s,box-shadow .2s,background .2s}
+    .navcta{background:var(--green);padding:10px 17px}
+    .navcta:hover,.btn:hover{transform:translateY(-3px);box-shadow:4px 5px 0 var(--ink)}
+    .menu{display:none;background:none;border:0;font:inherit;font-size:1.5rem;cursor:pointer;color:var(--ink)}
+    .hero{padding:clamp(42px,7vw,92px) 0 54px;overflow:hidden}
+    .breadcrumb{display:inline-flex;align-items:center;gap:6px;margin-bottom:18px;font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);transition:color .15s}
+    .breadcrumb:hover{color:#b8422c}
+    .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:clamp(30px,5vw,72px)}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0 0 20px;color:#a43b25}
+    .eyebrow:before{content:"";width:25px;height:3px;background:var(--coral);border-radius:4px}
+    h1,h2,h3,p{margin-top:0}
+    h1{font:clamp(3.5rem,7.3vw,6.7rem)/.92 var(--display);letter-spacing:-.025em;margin-bottom:24px;max-width:700px}
+    h1 .highlight{position:relative;display:inline-block;z-index:0}
+    h1 .highlight:after{content:"";position:absolute;left:-2%;right:-3%;bottom:0;z-index:-1;height:.25em;background:var(--yellow);transform:rotate(-1.5deg);border-radius:50%}
+    .hero-copy{font-size:clamp(1.08rem,1.8vw,1.25rem);max-width:520px;color:#42443b;margin-bottom:27px}
+    .hero-copy strong{color:var(--ink)}
+    .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:13px;margin-bottom:20px}
+    .btn{font-size:1rem;padding:15px 23px;min-height:55px}
+    .btn-primary{background:var(--coral);color:var(--ink)}
+    .btn-secondary{background:transparent}
+    .microcopy{font-size:.83rem;color:var(--muted);margin:0}
+    .microcopy b{color:var(--ink)}
+    .hero-art{position:relative;min-height:460px;display:grid;place-items:center}
+    .art-backdrop{position:absolute;inset:7% 1% 3% 7%;background:var(--green);border:2px solid var(--ink);border-radius:44% 56% 48% 52% / 48% 40% 60% 52%;transform:rotate(4deg)}
+    .art-card{position:relative;width:min(90%,470px);background:#fff;border:2px solid var(--ink);border-radius:30px 12px 30px 12px;box-shadow:12px 13px 0 var(--ink);overflow:hidden;transform:rotate(-2deg)}
+    .art-card img{width:100%;height:380px;object-fit:cover;object-position:center}
+    .art-fallback{height:380px;display:grid;place-items:center;padding:35px;background:#dbe6be;text-align:center}
+    .art-fallback strong{font:clamp(2.4rem,5vw,4rem)/.95 var(--display);max-width:8ch}
+    .art-fallback span{display:block;font:500 .72rem var(--mono);letter-spacing:.12em;margin-top:18px}
+    .art-sticker{position:absolute;right:0;top:5%;z-index:2;width:116px;height:116px;border:2px solid var(--ink);border-radius:50%;background:var(--yellow);display:grid;place-items:center;text-align:center;transform:rotate(10deg);box-shadow:4px 5px 0 var(--ink);font:1.25rem/.95 var(--display)}
+    .art-sticker small{display:block;font:500 .56rem var(--mono);letter-spacing:.07em;margin-top:5px}
+    .art-note{position:absolute;left:0;bottom:3%;z-index:3;background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:13px 17px;transform:rotate(-5deg);font-size:.82rem;font-weight:800;box-shadow:4px 5px 0 var(--ink)}
+    .proof-strip{border-block:1px solid var(--line);padding:18px 0}
+    .proof-inner{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+    .proof-item{display:flex;align-items:center;gap:10px;font-size:.9rem;font-weight:700}
+    .proof-icon{width:33px;height:33px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;background:var(--yellow);font-size:1rem}
+    section.block{padding:clamp(65px,9vw,110px) 0}
+    .section-head{max-width:690px;margin-bottom:38px}
+    .section-head .mono{color:#a43b25;margin-bottom:14px}
+    h2{font:clamp(2.8rem,5.4vw,4.8rem)/.96 var(--display);letter-spacing:-.02em;margin-bottom:18px}
+    .section-head>p:last-child{font-size:1.08rem;color:var(--muted);max-width:58ch;margin-bottom:0}
+    .offer{background:var(--green-dark);color:var(--paper)}
+    .offer .section-head .mono{color:var(--yellow)}
+    .offer .section-head>p:last-child{color:#d5d8c9}
+    .offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .offer-card{padding:26px;border:1px solid rgba(255,255,255,.25);border-radius:22px;background:rgba(255,255,255,.045);min-height:230px}
+    .offer-num{display:grid;place-items:center;width:42px;height:42px;background:var(--yellow);color:var(--ink);border-radius:50%;font:1.3rem var(--display);margin-bottom:25px}
+    .offer-card h3{font:1.55rem/1.05 var(--display);margin-bottom:10px}
+    .offer-card p{font-size:.94rem;color:#d5d8c9;margin:0}
+    .levels{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .level{border:2px solid var(--ink);border-radius:24px;padding:clamp(25px,4vw,38px);background:#fff}
+    .level.intermediate{background:var(--paper2)}
+    .level-tag{display:inline-block;background:var(--green);border:1px solid var(--ink);padding:6px 10px;border-radius:999px;font:500 .67rem var(--mono);text-transform:uppercase;letter-spacing:.08em;margin-bottom:19px}
+    .level h3{font:clamp(1.9rem,3vw,2.6rem)/1 var(--display);margin-bottom:12px}
+    .level p{color:var(--muted);margin-bottom:22px}
+    .schedule{border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;gap:15px;font-size:.9rem}
+    .schedule strong{font-size:1rem}
+    .schedule span{color:var(--muted);text-align:right}
+    .price-band{margin-top:20px;padding:20px 24px;border:2px solid var(--ink);border-radius:20px;background:var(--yellow);display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .price-band p{margin:0;font-weight:700}
+    .price{font:clamp(2.2rem,4vw,3.3rem)/1 var(--display);white-space:nowrap}
+    .price small{font:700 .8rem var(--body)}
+    .about{background:var(--paper2)}
+    .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,7vw,90px);align-items:start}
+    .about-mark{position:sticky;top:110px;background:var(--coral);border:2px solid var(--ink);border-radius:32px 12px 30px 12px;min-height:330px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:8px 8px 0 var(--ink)}
+    .about-mark strong{font:clamp(3.3rem,7vw,5.5rem)/.84 var(--display);letter-spacing:-.04em}
+    .about-mark .mono{font-size:.65rem}
+    .about-text h2{max-width:650px}
+    .about-text p{font-size:1.06rem;color:#45463d;max-width:62ch}
+    .about-text p strong{color:var(--ink)}
+    .direct-cta{background:var(--coral);padding:clamp(55px,8vw,88px) 0}
+    .cta-panel{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+    .cta-panel h2{max-width:720px;margin-bottom:12px}
+    .cta-panel p{font-size:1.05rem;max-width:58ch;margin-bottom:0}
+    .cta-actions{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+    .cta-panel .btn{background:var(--ink);color:var(--paper);border-color:var(--ink);white-space:nowrap}
+    .cta-panel .btn-pre{background:transparent;color:var(--ink);border-color:var(--ink)}
+    .cta-panel .btn-pre:hover{background:var(--yellow);color:var(--ink)}
+    footer{background:var(--ink);color:var(--paper);padding:30px 0}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+    .footer-logo{font:1.7rem var(--display)}
+    .footer-logo i{font-style:normal;color:var(--coral)}
+    footer p{margin:0;color:#c4c3b9;font-size:.82rem}
+    .footer-links{display:flex;gap:18px;font-size:.85rem}
+    .footer-links a:hover{color:var(--yellow)}
+    @media(max-width:850px){
+      .hero-grid{grid-template-columns:1fr;gap:25px}.hero-copy{max-width:650px}
+      .hero-art{min-height:420px;max-width:620px;width:100%;margin:auto}
+      .offer-grid{grid-template-columns:1fr}.offer-card{min-height:0}
+      .offer-num{margin-bottom:15px}.about-grid{grid-template-columns:1fr}.about-mark{position:relative;top:auto;min-height:220px}
+      .cta-panel{grid-template-columns:1fr}
+    }
+    @media(max-width:620px){
+      .wrap{width:min(calc(100% - 30px),var(--max))}
+      .nav{min-height:68px;flex-wrap:wrap;padding:12px 0}
+      .menu{display:block}
+      .navlinks{display:none;order:3;width:100%;padding:12px 0 4px;flex-direction:column;align-items:stretch;gap:14px}
+      .navlinks.open{display:flex}
+      .navlinks a{display:block}
+      .lang-toggle{align-self:flex-start}
+      .navcta{width:100%;text-align:center}
+      h1{font-size:clamp(3.3rem,16vw,5rem)}
+      .hero{padding-top:34px}.hero-art{min-height:330px}
+      .art-card{width:88%}.art-card img,.art-fallback{height:285px}
+      .art-sticker{width:90px;height:90px;font-size:1rem;right:-1%}
+      .art-note{font-size:.7rem;bottom:0}
+      .proof-inner{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+      .proof-item{font-size:.8rem;align-items:flex-start}
+      .levels{grid-template-columns:1fr}
+      .price-band{align-items:flex-start;flex-direction:column}
+      .schedule{flex-direction:column;gap:4px}.schedule span{text-align:left}
+      .footer-inner{align-items:flex-start;flex-direction:column}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+  </style>
+  <link rel="stylesheet" href="../forest.css">
+  <link rel="stylesheet" href="../superforest.css">
+  <link rel="stylesheet" href="../ultimate.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c8df78'/%3E%3Ctext x='12' y='47' font-family='sans-serif' font-weight='800' font-size='42' fill='%2320221c'%3EE%3C/text%3E%3Ccircle cx='48' cy='44' r='5' fill='%23ff684b'/%3E%3C/svg%3E">
+  <meta property="og:image" content="https://ednalvo.com/IMG_0041.jpg">
+</head>
+<body>
+  <header>
+    <nav class="wrap nav" aria-label="Navegação principal">
+      <a class="logo" href="../index.html" aria-label="Voltar para ednalvo.com">ednalvo<i>.</i></a>
+      <button class="menu" id="menuButton" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menu">☰</button>
+      <div class="navlinks" id="navLinks">
+        <a class="nav-home" href="../index.html" data-i18n="nav_home">← Início</a>
+        <a href="#classes" data-i18n="nav_classes">Aulas</a>
+        <a href="#how-it-works" data-i18n="nav_how">Como funciona</a>
+        <a href="#about" data-i18n="nav_about">Sobre</a>
+        <div class="lang-toggle" role="group" aria-label="Seleccionar idioma / Select language">
+          <button type="button" class="lang-btn active" data-lang="pt" aria-pressed="true">🇲🇿 PT</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">🇬🇧 EN</button>
+        </div>
+        <a class="navcta" href="#join"><span data-i18n="nav_cta">Tirar uma dúvida</span> <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <a class="breadcrumb" href="../index.html" data-i18n="breadcrumb">← ednalvo.com / aulas</a>
+      </div>
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow mono" data-i18n="hero_eyebrow">Inglês para a vida real</p>
+          <h1 data-i18n-html="hero_title">A começar do zero<br><span class="highlight">e quer falar</span><br>sem travar?</h1>
+          <p class="hero-copy" data-i18n-html="hero_copy">Nas aulas, vai aprender o essencial, passo a passo e praticar <strong>em voz alta</strong> desde o primeiro dia.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#join"><span data-i18n="hero_btn1">Quero começar</span> <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-secondary" href="#classes" data-i18n="hero_btn2">Ver horários</a>
+          </div>
+          <p class="microcopy" data-i18n-html="hero_micro"><b>Aulas online ao vivo</b> · Explicações claras, prática guiada, materiais e gravações.</p>
+        </div>
+        <div class="hero-art" aria-label="Ilustração para aprendizagem de inglês">
+          <div class="art-backdrop"></div>
+          <div class="art-sticker" data-i18n-html="art_sticker">PRÁTICA<br>DE VERDADE<small>PASSO A PASSO</small></div>
+          <div class="art-card">
+            <button type="button" class="frog" aria-label="Rã. Toque para ouvir a palavra em inglês">
+<svg viewBox="0 0 220 180" aria-hidden="true" stroke="#20221c" stroke-width="3" stroke-linejoin="round">
+<path d="M110 176C40 176 8 166 10 154S60 134 110 134s98 8 100 20-30 22-100 22ZM110 155l88 14" fill="#6f8a38"/>
+<ellipse cx="50" cy="140" rx="30" ry="17" fill="#8fab4c" transform="rotate(-18 50 140)"/><ellipse cx="170" cy="140" rx="30" ry="17" fill="#8fab4c" transform="rotate(18 170 140)"/>
+<path d="M44 100C44 50 176 50 176 100c0 36-26 56-66 56s-66-20-66-56Z" fill="#c8df78"/>
+<circle cx="72" cy="58" r="25" fill="#c8df78"/><circle cx="148" cy="58" r="25" fill="#c8df78"/>
+<g class="eyes"><circle cx="72" cy="57" r="14" fill="#fff"/><circle cx="148" cy="57" r="14" fill="#fff"/><circle cx="75" cy="59" r="8" fill="#20221c"/><circle cx="145" cy="59" r="8" fill="#20221c"/><g fill="#fff" stroke="none"><circle cx="78" cy="55" r="3"/><circle cx="148" cy="55" r="3"/></g></g>
+<path d="M80 98q30 26 60 0" fill="none" stroke-linecap="round"/><g fill="#ff684b" stroke="none" opacity=".65"><ellipse cx="66" cy="100" rx="11" ry="7"/><ellipse cx="154" cy="100" rx="11" ry="7"/></g>
+<path d="M88 146q-6 16-22 14M132 146q6 16 22 14" fill="none" stroke-linecap="round" stroke-width="7" stroke="#8fab4c"/>
+</svg></button>
+            <div class="art-fallback"><div data-i18n-html="art_fallback"><strong>Inglês é para usar.</strong><span>APRENDER · FALAR · REPETIR</span></div></div>
+          </div>
+          <div class="art-note" data-i18n="art_note">MENOS TEORIA. MAIS PRÁTICA. ↗</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="proof-strip">
+      <div class="wrap proof-inner">
+        <div class="proof-item"><span class="proof-icon">↗</span><span data-i18n="proof_1">Aulas ao vivo no Google Meet</span></div>
+        <div class="proof-item"><span class="proof-icon">◎</span><span data-i18n="proof_2">Acompanhamento desde o início</span></div>
+        <div class="proof-item"><span class="proof-icon">▤</span><span data-i18n="proof_3">Materiais e gravações</span></div>
+        <div class="proof-item"><span class="proof-icon">＋</span><span data-i18n="proof_4">Apoio entre as aulas</span></div>
+      </div>
+    </div>
+
+    <section class="block offer" id="how-it-works">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="mono" data-i18n="how_eyebrow">01 / Como funcionam as aulas</p>
+          <h2 data-i18n="how_title">Inglês que sai do papel.</h2>
+          <p data-i18n="how_sub">Aprender uma língua exige prática e paciência. As aulas foram pensadas para que possa acompanhar com clareza, fazer perguntas sem receio e evoluir ao seu ritmo.</p>
+        </div>
+        <div class="offer-grid">
+          <article class="offer-card"><span class="offer-num">1</span><h3 data-i18n="how_c1_t">Participe nas aulas ao vivo</h3><p data-i18n="how_c1_p">Entre na sala online com a turma, acompanhe a explicação passo a passo, esclareça dúvidas e pratique com orientação.</p></article>
+          <article class="offer-card"><span class="offer-num">2</span><h3 data-i18n="how_c2_t">Reveja ao seu ritmo</h3><p data-i18n="how_c2_p">Utilize os materiais e as gravações entre as aulas para consolidar o que aprendeu e reforçar a memória.</p></article>
+          <article class="offer-card"><span class="offer-num">3</span><h3 data-i18n="how_c3_t">Ganhe segurança ao falar</h3><p data-i18n="how_c3_p">Comece com frases simples, participe nas actividades e sinta-se gradualmente mais confortável a comunicar em inglês.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="classes">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="mono" data-i18n="cls_eyebrow">02 / Escolha a sua turma</p>
+          <h2 data-i18n="cls_title">Encontre o seu ponto de partida.</h2>
+          <p data-i18n="cls_sub">Escolha o grupo que melhor se adequa ao seu nível actual. Se não tiver a certeza, envie uma mensagem e orientamo-lo sobre onde começar.</p>
+        </div>
+        <div class="levels">
+          <article class="level">
+            <span class="level-tag" data-i18n="lvl1_tag">Para iniciantes</span>
+            <h3 data-i18n="lvl1_t">Construa a sua base.</h3>
+            <p data-i18n="lvl1_p">Ideal para quem está a começar ou precisa de reforçar o essencial para formar frases e participar com mais confiança.</p>
+            <div class="schedule"><strong data-i18n="lvl_days">Segunda a Sexta</strong><span data-i18n="lvl1_time">20:00–21:30 · Hora de Maputo</span></div>
+          </article>
+          <article class="level intermediate">
+            <span class="level-tag" data-i18n="lvl2_tag">Nível intermédio</span>
+            <h3 data-i18n="lvl2_t">Passe do conhecimento à fala.</h3>
+            <p data-i18n="lvl2_p">Para quem já tem uma base de inglês e pretende ganhar mais fluidez a compreender, expressar ideias e comunicar.</p>
+            <div class="schedule"><strong data-i18n="lvl_days">Segunda a Sexta</strong><span data-i18n="lvl2_time">18:30–19:50 · Hora de Maputo</span></div>
+          </article>
+        </div>
+        <div class="price-band">
+          <p data-i18n="price_text">Mensalidade simples. Online a partir de onde estiver.</p>
+          <div class="price">1386 MZN <small data-i18n="price_unit">/ mês</small></div>
+        </div>
+        <p class="microcopy" style="margin-top:13px" data-i18n="price_note">Confirme a disponibilidade de vagas antes de se inscrever. Os horários são apresentados na hora de Maputo (CAT).</p>
+      </div>
+    </section>
+
+    <section class="block about" id="about">
+      <div class="wrap about-grid">
+        <div class="about-mark">
+          <span class="mono" data-i18n="about_kicker">O seu professor</span>
+          <strong data-i18n-html="about_hi">Olá,<br>eu sou o<br>Ednalvo.</strong>
+          <span class="mono" data-i18n="about_role">Professor · Estudante · Curioso</span>
+        </div>
+        <div class="about-text">
+          <p class="mono" style="color:#a43b25" data-i18n="about_eyebrow">03 / Um pouco sobre mim</p>
+          <h2 data-i18n="about_title">Vamos tornar o inglês parte da sua rotina.</h2>
+          <p data-i18n-html="about_p1">Sou <strong>António Ednalvo</strong>, professor de inglês em Maputo, Moçambique. O meu foco é ajudar quem está a aprender a ganhar confiança, encontrar a sua voz e usar o inglês fora da sala de aula.</p>
+          <p data-i18n="about_p2">Também sou estudante de Engenharia Electrónica e Ensino de Línguas. Tenho um grande interesse em como as pessoas aprendem, comunicam ideias e transformam teoria em prática.</p>
+          <p data-i18n="about_p3">A minha abordagem é directa e acessível: compareça, pratique, faça perguntas e continue. Não precisa de um inglês perfeito para começar — precisa apenas de um lugar seguro para praticar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="direct-cta" id="join">
+      <div class="wrap cta-panel">
+        <div>
+          <p class="mono" data-i18n="cta_eyebrow">04 / Dê o próximo passo</p>
+          <h2 data-i18n="cta_title">Pronto para dar o primeiro passo no inglês?</h2>
+          <p data-i18n="cta_sub">Fale-me um pouco sobre o seu nível actual e os seus objectivos. Ajudo-o a escolher a turma mais adequada para si.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn" id="whatsappBtn" href="https://wa.me/258834070156?text=Ol%C3%A1%20Ednalvo%2C%20gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20de%20ingl%C3%AAs." target="_blank" rel="noopener noreferrer"><span data-i18n="cta_btn">Enviar mensagem no WhatsApp</span> <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-pre" href="https://novaeratio.com/inscricao/" target="_blank" rel="noopener noreferrer"><span data-i18n="cta_pre_btn">Fazer a pré-inscrição</span> <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="footer-logo" href="../index.html">ednalvo<i>.</i></a>
+      <p data-i18n="footer_loc">Ensino de inglês · Maputo, Moçambique</p>
+      <div class="footer-links">
+        <a href="../index.html" data-i18n="nav_home_footer">Início</a>
+        <a href="#classes" data-i18n="nav_classes">Aulas</a>
+        <a href="#about" data-i18n="nav_about">Sobre</a>
+        <a href="mailto:ednalvo@novaeratio.com">Email</a>
+      </div>
+      <p>© <span id="year">2026</span> António Ednalvo</p>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+    menuButton.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.textContent = open ? "×" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.textContent = "☰";
+    }));
+
+    const translations = {
+      pt: {
+        title: "Ednalvo — Quer começar a falar inglês com confiança?",
+        nav_home: "← Início",
+        nav_home_footer: "Início",
+        breadcrumb: "← ednalvo.com / aulas",
+        nav_classes: "Aulas",
+        nav_how: "Como funciona",
+        nav_about: "Sobre",
+        nav_cta: "Tirar uma dúvida",
+        hero_eyebrow: "Inglês para a vida real",
+        hero_title: 'A começar do zero<br><span class="highlight">e quer falar</span><br>sem travar?',
+        hero_copy: "Nas aulas, vai aprender o essencial, passo a passo e praticar <strong>em voz alta</strong> desde o primeiro dia.",
+        hero_btn1: "Quero começar",
+        hero_btn2: "Ver horários",
+        hero_micro: "<b>Aulas online ao vivo</b> · Explicações claras, prática guiada, materiais e gravações.",
+        art_sticker: "PRÁTICA<br>DE VERDADE<small>PASSO A PASSO</small>",
+        art_fallback: "<strong>Inglês é para usar.</strong><span>APRENDER · FALAR · REPETIR</span>",
+        art_note: "MENOS TEORIA. MAIS PRÁTICA. ↗",
+        proof_1: "Aulas ao vivo no Google Meet",
+        proof_2: "Acompanhamento desde o início",
+        proof_3: "Materiais e gravações",
+        proof_4: "Apoio entre as aulas",
+        how_eyebrow: "01 / Como funcionam as aulas",
+        how_title: "Inglês que sai do papel.",
+        how_sub: "Aprender uma língua exige prática e paciência. As aulas foram pensadas para que possa acompanhar com clareza, fazer perguntas sem receio e evoluir ao seu ritmo.",
+        how_c1_t: "Participe nas aulas ao vivo",
+        how_c1_p: "Entre na sala online com a turma, acompanhe a explicação passo a passo, esclareça dúvidas e pratique com orientação.",
+        how_c2_t: "Reveja ao seu ritmo",
+        how_c2_p: "Utilize os materiais e as gravações entre as aulas para consolidar o que aprendeu e reforçar a memória.",
+        how_c3_t: "Ganhe segurança ao falar",
+        how_c3_p: "Comece com frases simples, participe nas actividades e sinta-se gradualmente mais confortável a comunicar em inglês.",
+        cls_eyebrow: "02 / Escolha a sua turma",
+        cls_title: "Encontre o seu ponto de partida.",
+        cls_sub: "Escolha o grupo que melhor se adequa ao seu nível actual. Se não tiver a certeza, envie uma mensagem e orientamo-lo sobre onde começar.",
+        lvl1_tag: "Para iniciantes",
+        lvl1_t: "Construa a sua base.",
+        lvl1_p: "Ideal para quem está a começar ou precisa de reforçar o essencial para formar frases e participar com mais confiança.",
+        lvl2_tag: "Nível intermédio",
+        lvl2_t: "Passe do conhecimento à fala.",
+        lvl2_p: "Para quem já tem uma base de inglês e pretende ganhar mais fluidez a compreender, expressar ideias e comunicar.",
+        lvl_days: "Segunda a Sexta",
+        lvl1_time: "20:00–21:30 · Hora de Maputo",
+        lvl2_time: "18:30–19:50 · Hora de Maputo",
+        price_text: "Mensalidade simples. Online a partir de onde estiver.",
+        price_unit: "/ mês",
+        price_note: "Confirme a disponibilidade de vagas antes de se inscrever. Os horários são apresentados na hora de Maputo (CAT).",
+        about_kicker: "O seu professor",
+        about_hi: "Olá,<br>eu sou o<br>Ednalvo.",
+        about_role: "Professor · Estudante · Curioso",
+        about_eyebrow: "03 / Um pouco sobre mim",
+        about_title: "Vamos tornar o inglês parte da sua rotina.",
+        about_p1: "Sou <strong>António Ednalvo</strong>, professor de inglês em Maputo, Moçambique. O meu foco é ajudar quem está a aprender a ganhar confiança, encontrar a sua voz e usar o inglês fora da sala de aula.",
+        about_p2: "Também sou estudante de Engenharia Electrónica e Ensino de Línguas. Tenho um grande interesse em como as pessoas aprendem, comunicam ideias e transformam teoria em prática.",
+        about_p3: "A minha abordagem é directa e acessível: compareça, pratique, faça perguntas e continue. Não precisa de um inglês perfeito para começar — precisa apenas de um lugar seguro para praticar.",
+        cta_eyebrow: "04 / Dê o próximo passo",
+        cta_title: "Pronto para dar o primeiro passo no inglês?",
+        cta_sub: "Fale-me um pouco sobre o seu nível actual e os seus objectivos. Ajudo-o a escolher a turma mais adequada para si.",
+        cta_btn: "Enviar mensagem no WhatsApp",
+        cta_pre_btn: "Fazer a pré-inscrição",
+        wa_msg: "Olá Ednalvo, gostaria de saber mais sobre as aulas de inglês.",
+        footer_loc: "Ensino de inglês · Maputo, Moçambique"
+      },
+      en: {
+        title: "Ednalvo — Understand English, but still freeze when speaking?",
+        nav_home: "← Home",
+        nav_home_footer: "Home",
+        breadcrumb: "← ednalvo.com / classes",
+        nav_classes: "Classes",
+        nav_how: "How it works",
+        nav_about: "About",
+        nav_cta: "Ask about a class",
+        hero_eyebrow: "For pre-intermediate & intermediate learners",
+        hero_title: 'Understand English,<br><span class="highlight">but freeze when</span><br>you speak?',
+        hero_copy: "You already know the grammar and follow conversations — so why does it still feel hard to respond out loud? Let’s bridge the gap so you can <strong>express your ideas smoothly</strong> at work, in study, and in real life.",
+        hero_btn1: "I'm ready to speak",
+        hero_btn2: "See class times",
+        hero_micro: "<b>Live online classes</b> · Guided conversation, materials, recordings, and ongoing feedback.",
+        art_sticker: "PRACTISE<br>IT OUT<small>NOT JUST STUDY</small>",
+        art_fallback: "<strong>English is for using.</strong><span>LISTEN · SPEAK · REPEAT</span>",
+        art_note: "LESS THEORY. MORE PRACTICE. ↗",
+        proof_1: "Live lessons on Google Meet",
+        proof_2: "Real speaking practice every week",
+        proof_3: "Materials and recordings",
+        proof_4: "Feedback between lessons",
+        how_eyebrow: "01 / How the classes work",
+        how_title: "Stop translating in your head.",
+        how_sub: "Pre-intermediate and intermediate learners don't need more isolated rules — they need momentum. Classes are built to help you think, respond, and speak more naturally over time.",
+        how_c1_t: "Join live speaking sessions",
+        how_c1_p: "Meet online with the class to discuss real topics, ask nuanced questions, and practise expressing your thoughts with guidance.",
+        how_c2_t: "Keep your momentum going",
+        how_c2_p: "Use the materials and recordings between lessons to revisit vocabulary, refine structures, and stay sharp.",
+        how_c3_t: "Sound more natural and sure",
+        how_c3_p: "Build the habit of speaking out loud so you can hesitate less and communicate your ideas clearly.",
+        cls_eyebrow: "02 / Choose your class",
+        cls_title: "Find your starting point.",
+        cls_sub: "Pick the group that matches where you are right now. Not sure if you're pre-intermediate or intermediate? Send a message and we'll figure it out together.",
+        lvl1_tag: "For beginners & foundations",
+        lvl1_t: "Build your foundation.",
+        lvl1_p: "For learners who need to strengthen the basics and become more comfortable forming sentences and taking part.",
+        lvl2_tag: "For intermediate learners",
+        lvl2_t: "Move from knowing to speaking.",
+        lvl2_p: "For learners who already have a good base and want consistent practice understanding, expressing ideas, and communicating.",
+        lvl_days: "Monday–Friday",
+        lvl1_time: "20:00–21:30 · Maputo time",
+        lvl2_time: "18:30–19:50 · Maputo time",
+        price_text: "Simple monthly price. Join live from wherever you are.",
+        price_unit: "/ month",
+        price_note: "Check current seat availability before enrolling. Class times are shown in Maputo time (CAT).",
+        about_kicker: "Your teacher",
+        about_hi: "Hi,<br>I’m<br>Ednalvo.",
+        about_role: "Teacher · Student · Curious human",
+        about_eyebrow: "03 / A little about me",
+        about_title: "Let’s turn passive English into active English.",
+        about_p1: "I’m <strong>António Ednalvo</strong>, an English teacher based in Maputo, Mozambique. I help learners move past hesitation, find their voice, and use English confidently beyond the classroom.",
+        about_p2: "I’m also a student of electronic engineering and language education. I’m curious about how people learn, how ideas are communicated, and how understanding turns into action.",
+        about_p3: "My approach is straightforward: show up, practise, ask questions, and keep going. You don't need flawless English to speak — you need a consistent place to use it.",
+        cta_eyebrow: "04 / Take the next step",
+        cta_title: "Ready to put your English to work?",
+        cta_sub: "Tell me a little about your current level and what you want to achieve with English. I’ll help you find the best next step.",
+        cta_btn: "Message me on WhatsApp",
+        cta_pre_btn: "Pre-register now",
+        wa_msg: "Hi Ednalvo, I'd like to ask about your English classes.",
+        footer_loc: "English teaching · Maputo, Mozambique"
+      }
+    };
+
+    const whatsappBtn = document.getElementById("whatsappBtn");
+    const langBtns = document.querySelectorAll(".lang-btn");
+
+    function setLanguage(lang) {
+      const t = translations[lang];
+      document.documentElement.lang = lang;
+      if (t.title) document.title = t.title;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.textContent = t[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const key = el.getAttribute("data-i18n-html");
+        if (t[key]) el.innerHTML = t[key];
+      });
+      whatsappBtn.href = "https://wa.me/258834070156?text=" + encodeURIComponent(t.wa_msg);
+      langBtns.forEach(btn => {
+        const isActive = btn.dataset.lang === lang;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+      try { localStorage.setItem("ednalvo_lang", lang); } catch(e) {}
+    }
+
+    langBtns.forEach(btn => btn.addEventListener("click", () => setLanguage(btn.dataset.lang)));
+    try {
+      const saved = localStorage.getItem("ednalvo_lang");
+      if (saved && translations[saved]) setLanguage(saved);
+    } catch(e) {}
+
+  </script>
+  <script src="../forest.js"></script>
+  <script src="../extras.js"></script>
+  <script src="../corner.js"></script>
+  <script src="../ultimate.js" defer></script>
+  <script src="../lab.js" defer></script>
+</body>
+</html>

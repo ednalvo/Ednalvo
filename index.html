@@ -1,1625 +1,651 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#F4F0E8" />
-  <title>Ednalvo — English teacher, student &amp; curious human</title>
-  <meta name="description" content="Personal website of António Ednalvo Mário Matsinhe. Teaching English, studying electronic engineering, and exploring ideas. Based in Maputo, Mozambique." />
-  <link rel="canonical" href="https://ednalvo.com/" />
-
-  <!-- Open Graph metadata -->
-  <meta property="og:title" content="Ednalvo — António Ednalvo Mário Matsinhe" />
-  <meta property="og:description" content="I teach English, explore ideas, and spend a good deal of time figuring out how things work. Based in Maputo, Mozambique." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://ednalvo.com/" />
-
-  <!-- Minimal editorial wordmark favicon (no external asset needed) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F4F0E8'/%3E%3Ctext x='14' y='47' font-family='Georgia,serif' font-weight='700' font-size='44' fill='%2320201D'%3Ee%3C/text%3E%3Ccircle cx='46' cy='43' r='5' fill='%23F15A35'/%3E%3C/svg%3E" />
-
-  <!-- Editorial font pairing with resilient system fallbacks -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600&display=swap" rel="stylesheet" />
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f0e6">
+  <title>Ednalvo — António Ednalvo Mário Matsinhe</title>
+  <meta name="description" content="Site pessoal de António Ednalvo Mário Matsinhe. Estudante de engenharia electrónica, professor de inglês e eterno aprendiz em Maputo, Moçambique.">
+  <link rel="canonical" href="https://ednalvo.com/">
+  <meta property="og:title" content="Ednalvo — António Ednalvo Mário Matsinhe">
+  <meta property="og:description" content="Estudante de engenharia electrónica, professor de inglês e eterno aprendiz em Maputo, Moçambique.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ednalvo.com/">
+  <meta property="og:image" content="https://ednalvo.com/IMG_0041.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Lilita+One&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    /* ======================================================================
-       EDNALVO.COM — Design Tokens
-       Warm, print-inspired editorial palette + dark back-cover Socials band.
-       ====================================================================== */
-    :root {
-      color-scheme: light;
-      --paper: #F4F0E8;
-      --paper-deep: #EAE3D5;
-      --ink: #20201D;
-      --ink-soft: #2A2A26;
-      --ink-line: rgba(244, 240, 232, 0.16);
-      --ink-muted: #BEB8AC;     /* High-contrast secondary text on #20201D */
-      --orange: #F15A35;
-      --orange-text: #BD3E1C;   /* Accessible small-text orange on #F4F0E8 */
-      --blue: #B9D6DC;
-      --peach: #EFE0CC;         /* Warm beige/pale peach for Teaching plate */
-      --yellow: #F2CF56;
-      --grey: #77746D;
-      --grey-text: #5E5B55;     /* Crisp WCAG AA secondary text on #F4F0E8 */
-      --white: #FFFFFF;
-
-      --rule: rgba(32, 32, 29, 0.16);
-      --rule-soft: rgba(32, 32, 29, 0.09);
-
-      --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
-      --font-sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
-      --max-w: 1120px;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 5.5rem;
-      background-color: var(--paper);
-      color: var(--ink);
-      -webkit-text-size-adjust: 100%;
-    }
-
-    body {
-      margin: 0;
-      font-family: var(--font-sans);
-      font-size: 1.0625rem;
-      line-height: 1.65;
-      color: var(--ink);
-      background-color: var(--paper);
-      overflow-x: clip;
-      position: relative;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Subtle paper-stock grain overlay (inline SVG, zero network requests) */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 50;
-      opacity: 0.03;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
-    img, svg {
-      display: block;
-      max-width: 100%;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    /* Accessible keyboard focus rings */
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2.5px solid var(--orange-text);
-      outline-offset: 4px;
-      border-radius: 4px;
-    }
-    .social-section a:focus-visible,
-    .site-footer a:focus-visible {
-      outline-color: var(--yellow);
-    }
-
-    .skip-link {
-      position: absolute;
-      left: 1rem;
-      top: -100%;
-      z-index: 100;
-      background: var(--ink);
-      color: var(--paper);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      padding: 0.65rem 1rem;
-      border-radius: 4px;
-    }
-    .skip-link:focus {
-      top: 1rem;
-    }
-
-    .container {
-      width: min(100% - 2.5rem, var(--max-w));
-      margin-inline: auto;
-    }
-
-    /* ======================================================================
-       Editorial Helpers & Index Rail
-       ====================================================================== */
-    .eyebrow {
-      margin: 0 0 0.85rem;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--grey-text);
-    }
-
-    .section-heading {
-      margin: 0;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: clamp(2.15rem, 4.2vw, 3.25rem);
-      line-height: 1.07;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
-
-    .section-intro {
-      margin: 1rem 0 0;
-      max-width: 56ch;
-      font-size: 1.02rem;
-      line-height: 1.65;
-      color: var(--grey-text);
-    }
-
-    .section-rule {
-      border: 0;
-      border-top: 1px solid var(--rule);
-      margin: 0;
-    }
-
-    section.content-section {
-      padding-block: clamp(4rem, 7.5vw, 6.25rem);
-    }
-
-    .section-layout {
-      display: grid;
-      grid-template-columns: 168px minmax(0, 1fr);
-      gap: 2rem;
-      align-items: start;
-    }
-
-    .section-index {
-      margin: 0.15rem 0 0;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-      color: var(--grey-text);
-    }
-
-    .section-main {
-      min-width: 0;
-    }
-
-    /* ======================================================================
-       Navigation
-       ====================================================================== */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(244, 240, 232, 0.92);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--rule-soft);
-    }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-      min-height: 4.5rem;
-      padding-block: 0.65rem;
-    }
-
-    .wordmark {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.52rem;
-      letter-spacing: -0.03em;
-      line-height: 1;
-      display: inline-flex;
-      align-items: baseline;
-      white-space: nowrap;
-      padding-block: 0.3rem;
-    }
-    .wordmark-dot {
-      color: var(--orange);
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: clamp(1.25rem, 3vw, 2.75rem);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: clamp(1rem, 2.4vw, 2rem);
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .nav-links a {
-      font-size: 0.93rem;
-      font-weight: 500;
-      color: var(--ink);
-      position: relative;
-      padding-block: 0.38rem;
-      transition: color 0.2s var(--ease);
-    }
-    .nav-links a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0.18rem;
-      height: 1.5px;
-      background: var(--orange);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.25s var(--ease);
-    }
-    .nav-links a:hover {
-      color: var(--orange-text);
-    }
-    .nav-links a:hover::after {
-      transform: scaleX(1);
-    }
-
-    .nav-loc {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--grey-text);
-      white-space: nowrap;
-    }
-
-    /* ======================================================================
-       Hero / Introduction
-       ====================================================================== */
-    .hero {
-      padding-top: clamp(2.75rem, 6vw, 5rem);
-      padding-bottom: clamp(2.25rem, 4vw, 3.25rem);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: clamp(2.5rem, 5vw, 4.5rem);
-      align-items: center;
-    }
-
-    .hero-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      margin: 0 0 1.45rem;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 500;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      color: var(--orange-text);
-    }
-    .hero-label::before {
-      content: "";
-      width: 24px;
-      height: 1.5px;
-      background: var(--orange);
-      flex-shrink: 0;
-    }
-
-    .hero-title {
-      margin: 0;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: clamp(3rem, 6.2vw, 5.1rem);
-      line-height: 0.98;
-      letter-spacing: -0.03em;
-    }
-
-    .hero-name {
-      display: inline-block;
-      color: var(--orange);
-      font-style: italic;
-      position: relative;
-      padding-right: 0.06em;
-    }
-
-    /* Hand-drawn yellow highlighter underline beneath Ednalvo */
-    .hero-name::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0.04em;
-      bottom: -0.09em;
-      height: 0.18em;
-      background-repeat: no-repeat;
-      background-size: 100% 100%;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 18' preserveAspectRatio='none'%3E%3Cpath d='M3 12 C52 4, 134 16, 217 7' fill='none' stroke='%23F2CF56' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E");
-      z-index: -1;
-    }
-
-    .hero-lead {
-      margin: 1.9rem 0 1.4rem;
-      max-width: 35ch;
-      font-size: clamp(1.06rem, 1.55vw, 1.22rem);
-      line-height: 1.6;
-      color: var(--ink);
-    }
-
-    .hero-anchor {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      margin: 0;
-      padding: 0.48rem 0.95rem 0.48rem 0.8rem;
-      font-family: var(--font-mono);
-      font-size: 0.77rem;
-      letter-spacing: 0.02em;
-      color: var(--ink);
-      background: var(--paper-deep);
-      border-left: 3px solid var(--orange);
-      border-radius: 2px 14px 14px 2px;
-    }
-
-    /* Bottom hero index bar & scroll cue (from personal index layout) */
-    .hero-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      margin-top: clamp(3.25rem, 6vw, 4.75rem);
-      padding-top: 1rem;
-      border-top: 1px solid var(--rule);
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--grey-text);
-    }
-
-    .scroll-cue {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: var(--ink);
-      transition: color 0.2s var(--ease);
-    }
-    .scroll-cue:hover {
-      color: var(--orange-text);
-    }
-    .scroll-cue svg {
-      width: 15px;
-      height: 15px;
-      transition: transform 0.25s var(--ease);
-    }
-    .scroll-cue:hover svg {
-      transform: translateY(3px);
-    }
-
-    /* ======================================================================
-       Hero Editorial Collage
-       ====================================================================== */
-    .hero-collage {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1.04;
-      max-width: 510px;
-      justify-self: end;
-    }
-
-    .collage-item {
-      position: absolute;
-      margin: 0;
-      transition: transform 0.35s var(--ease), z-index 0s;
-    }
-
-    .collage-link {
-      display: block;
-      position: relative;
-      overflow: hidden;
-      background: var(--white);
-      border: 1px solid rgba(32, 32, 29, 0.14);
-      box-shadow: 0 10px 26px rgba(32, 32, 29, 0.08);
-      transition: box-shadow 0.35s var(--ease), border-color 0.25s var(--ease);
-    }
-
-    .collage-link:hover,
-    .collage-link:focus-visible {
-      border-color: var(--ink);
-      box-shadow: 0 18px 34px rgba(32, 32, 29, 0.14);
-    }
-
-    .collage-media {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-      transition: transform 0.45s var(--ease);
-    }
-
-    .collage-link:hover .collage-media {
-      transform: scale(1.03);
-    }
-
-    .collage-cap {
-      margin-top: 0.45rem;
-      font-family: var(--font-mono);
-      font-size: 0.67rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--grey-text);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .collage-books {
-      left: 0;
-      top: 2%;
-      width: 55%;
-      transform: rotate(-2.6deg);
-      z-index: 2;
-    }
-    .collage-books .collage-link {
-      aspect-ratio: 4 / 5;
-      border-radius: 32px 10px 24px 10px;
-    }
-
-    .collage-workspace {
-      right: 0;
-      top: 27%;
-      width: 52%;
-      transform: rotate(2.4deg);
-      z-index: 3;
-    }
-    .collage-workspace .collage-link {
-      aspect-ratio: 5 / 4;
-      border-radius: 10px 28px 10px 26px;
-    }
-
-    .collage-electronics {
-      left: 14%;
-      bottom: 0;
-      width: 51%;
-      transform: rotate(-1.5deg);
-      z-index: 4;
-    }
-    .collage-electronics .collage-link {
-      aspect-ratio: 4 / 3;
-      border-radius: 22px 8px 26px 8px;
-    }
-
-    .collage-item:hover,
-    .collage-item:focus-within {
-      transform: rotate(0deg) translateY(-5px);
-      z-index: 10;
-    }
-
-    /* Decorative yellow circular stamp */
-    .stamp-badge {
-      position: absolute;
-      right: 3%;
-      top: -1%;
-      width: 26%;
-      max-width: 130px;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: var(--yellow);
-      border: 1.5px solid var(--ink);
-      display: grid;
-      place-items: center;
-      z-index: 5;
-      box-shadow: 3px 4px 0 rgba(32, 32, 29, 0.9);
-      pointer-events: none;
-    }
-    .stamp-badge svg {
-      width: 92%;
-      height: 92%;
-      animation: slowSpin 34s linear infinite;
-    }
-    .stamp-center {
-      position: absolute;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-style: italic;
-      font-size: 1.32rem;
-      color: var(--ink);
-      line-height: 1;
-    }
-
-    @keyframes slowSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    /* ======================================================================
-       About Section
-       ====================================================================== */
-    .about-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.82fr);
-      gap: clamp(2rem, 4.5vw, 4rem);
-      align-items: start;
-      margin-top: 2rem;
-    }
-
-    .about-copy p {
-      margin: 0 0 1.2rem;
-      max-width: 56ch;
-      font-size: 1.06rem;
-      line-height: 1.72;
-    }
-    .about-copy p:last-child {
-      margin-bottom: 0;
-    }
-
-    .about-quote {
-      margin: 0;
-      padding: 1.85rem 1.85rem 1.85rem 2.1rem;
-      position: relative;
-      background: var(--white);
-      border: 1px solid var(--rule);
-      border-left: 4px solid var(--orange);
-      border-radius: 6px 26px 10px 22px;
-      transform: rotate(0.8deg);
-    }
-
-    .about-quote-meta {
-      margin: 0 0 0.85rem;
-      font-family: var(--font-mono);
-      font-size: 0.67rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--grey-text);
-    }
-
-    .about-quote p {
-      margin: 0;
-      font-family: var(--font-display);
-      font-style: italic;
-      font-weight: 500;
-      font-size: clamp(1.38rem, 2.2vw, 1.72rem);
-      line-height: 1.32;
-      color: var(--ink);
-    }
-
-    .about-quote-tag {
-      display: inline-block;
-      margin-top: 1.15rem;
-      font-family: var(--font-mono);
-      font-size: 0.67rem;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--ink);
-      background: var(--yellow);
-      padding: 0.25rem 0.62rem;
-      border-radius: 99px;
-    }
-
-    /* ======================================================================
-       Academic Background
-       ====================================================================== */
-    .studies-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(1.25rem, 2.5vw, 1.75rem);
-      margin-top: 2.25rem;
-      align-items: stretch;
-    }
-
-    .study-plate {
-      position: relative;
-      overflow: hidden;
-      padding: clamp(1.75rem, 3vw, 2.5rem);
-      border: 1px solid rgba(32, 32, 29, 0.15);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 295px;
-      scroll-margin-top: 6rem;
-      transition: transform 0.3s var(--ease);
-    }
-
-    .study-plate:hover {
-      transform: translateY(-4px);
-    }
-
-    .study-electronics {
-      background: var(--blue);
-      border-radius: 28px 8px 26px 14px;
-    }
-
-    .study-english {
-      background: var(--peach);
-      border-radius: 10px 30px 12px 26px;
-    }
-
-    .study-art {
-      position: absolute;
-      right: -12px;
-      bottom: -14px;
-      width: 58%;
-      max-width: 240px;
-      opacity: 0.25;
-      pointer-events: none;
-    }
-
-    .study-content {
-      position: relative;
-      z-index: 2;
-    }
-
-    .study-tag {
-      display: inline-block;
-      margin-bottom: 1.4rem;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 500;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-      color: var(--ink);
-      border-bottom: 1px solid rgba(32, 32, 29, 0.45);
-      padding-bottom: 0.2rem;
-    }
-
-    .study-title {
-      margin: 0 0 0.85rem;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: clamp(1.6rem, 2.5vw, 2.1rem);
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-    }
-
-    .study-meta {
-      margin: 0;
-      font-size: 0.98rem;
-      font-weight: 500;
-      line-height: 1.52;
-    }
-
-    .study-uni {
-      margin: 2rem 0 0;
-      padding-top: 0.85rem;
-      border-top: 1px solid rgba(32, 32, 29, 0.18);
-      position: relative;
-      z-index: 2;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-
-    /* ======================================================================
-       Projects: Novae Ratio & Nerd It Out
-       ====================================================================== */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(1.25rem, 2.5vw, 1.75rem);
-      margin-top: 2.25rem;
-    }
-
-    .venture-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 2.25rem;
-      min-height: 280px;
-      padding: clamp(1.75rem, 3vw, 2.5rem);
-      border: 1.5px solid var(--ink);
-      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
-    }
-
-    .venture-card:hover,
-    .venture-card:focus-visible {
-      transform: translate(-3px, -5px);
-      box-shadow: 7px 9px 0 var(--ink);
-    }
-
-    .venture-novae {
-      background: var(--orange);
-      color: var(--ink); /* 4.88:1 WCAG AA contrast on #F15A35 */
-      border-radius: 14px 32px 14px 26px;
-    }
-
-    .venture-nerd {
-      background: var(--ink);
-      color: var(--paper);
-      border-radius: 30px 12px 28px 12px;
-    }
-
-    .venture-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .venture-domain {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      letter-spacing: 0.06em;
-      opacity: 0.9;
-    }
-
-    .venture-arrow {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 2.55rem;
-      height: 2.55rem;
-      border-radius: 50%;
-      border: 1.5px solid currentColor;
-      font-size: 1.15rem;
-      line-height: 1;
-      flex-shrink: 0;
-      transition: transform 0.28s var(--ease), background-color 0.28s var(--ease), color 0.28s var(--ease);
-    }
-
-    .venture-novae:hover .venture-arrow {
-      transform: translate(3px, -3px);
-      background: var(--ink);
-      color: var(--orange);
-    }
-    .venture-nerd:hover .venture-arrow {
-      transform: translate(3px, -3px);
-      background: var(--yellow);
-      border-color: var(--yellow);
-      color: var(--ink);
-    }
-
-    .venture-name {
-      margin: 0 0 0.7rem;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: clamp(1.85rem, 3vw, 2.5rem);
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-    }
-
-    .venture-desc {
-      margin: 0;
-      max-width: 38ch;
-      font-size: 1.01rem;
-      line-height: 1.58;
-    }
-
-    .venture-slogan {
-      margin: 0.95rem 0 0;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.03em;
-      color: var(--yellow);
-    }
-
-    /* ======================================================================
-       Socials — Dark Editorial Back-Cover Band
-       ====================================================================== */
-    .social-section {
-      background: var(--ink);
-      color: var(--paper);
-      padding-block: clamp(4.25rem, 8vw, 6.5rem);
-      margin-top: clamp(1rem, 2vw, 2rem);
-    }
-
-    .social-section .section-index,
-    .social-section .eyebrow {
-      color: var(--ink-muted);
-    }
-
-    .social-section .section-heading {
-      color: var(--paper);
-    }
-
-    .social-section .section-intro {
-      color: var(--ink-muted);
-    }
-
-    .social-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 0.85rem;
-      margin-top: 2.35rem;
-    }
-
-    .social-link {
-      min-width: 0;
-      min-height: 150px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: flex-start;
-      padding: 1.15rem;
-      border: 1px solid var(--ink-line);
-      border-radius: 10px 20px 10px 16px;
-      background: transparent;
-      transition: background-color 0.22s var(--ease), border-color 0.22s var(--ease), transform 0.22s var(--ease);
-    }
-
-    .social-link:hover {
-      background: var(--ink-soft);
-      border-color: var(--yellow);
-      transform: translateY(-3px);
-    }
-
-    .social-icon {
-      display: grid;
-      place-items: center;
-      width: 36px;
-      height: 36px;
-      color: var(--paper);
-      transition: color 0.22s var(--ease);
-    }
-    .social-link:hover .social-icon {
-      color: var(--yellow);
-    }
-    .social-icon svg {
-      width: 26px;
-      height: 26px;
-      display: block;
-    }
-
-    .social-bottom {
-      width: 100%;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 0.45rem;
-    }
-
-    .social-name {
-      display: block;
-      font-size: 0.92rem;
-      font-weight: 600;
-      line-height: 1.25;
-      color: var(--paper);
-    }
-
-    .social-handle {
-      display: block;
-      max-width: 100%;
-      margin-top: 0.22rem;
-      color: var(--ink-muted);
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      line-height: 1.35;
-      overflow-wrap: anywhere;
-    }
-
-    .social-arrow {
-      color: var(--orange);
-      font-size: 0.95rem;
-      line-height: 1;
-      transition: transform 0.22s var(--ease), color 0.22s var(--ease);
-    }
-    .social-link:hover .social-arrow {
-      color: var(--yellow);
-      transform: translate(2px, -2px);
-    }
-
-    .social-footnote {
-      margin: 1.35rem 0 0;
-      color: var(--ink-muted);
-      font-size: 0.78rem;
-      line-height: 1.5;
-    }
-
-    /* ======================================================================
-       Footer
-       ====================================================================== */
-    .site-footer {
-      background: var(--ink);
-      color: var(--ink-muted);
-      border-top: 1px solid var(--ink-line);
-      padding-block: 1.65rem 2.25rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem 2rem;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .footer-inner p {
-      margin: 0;
-    }
-
-    .footer-top-link {
-      color: var(--paper);
-      transition: color 0.2s var(--ease);
-    }
-    .footer-top-link:hover {
-      color: var(--yellow);
-    }
-
-    /* ======================================================================
-       Responsive Layout
-       ====================================================================== */
-    @media (max-width: 960px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 3rem;
-      }
-
-      .hero-lead {
-        max-width: 46ch;
-      }
-
-      /* Deliberate staggered collage on tablet/mobile */
-      .hero-collage {
-        justify-self: center;
-        aspect-ratio: auto;
-        max-width: 490px;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1.15rem;
-        padding-top: 1.25rem;
-      }
-
-      .collage-item {
-        position: relative;
-        left: auto;
-        right: auto;
-        top: auto;
-        bottom: auto;
-        width: 100%;
-      }
-
-      .collage-books {
-        transform: rotate(-1.5deg);
-      }
-
-      .collage-workspace {
-        margin-top: 2.2rem;
-        transform: rotate(1.6deg);
-      }
-
-      .collage-electronics {
-        grid-column: 1 / -1;
-        width: 84%;
-        justify-self: center;
-        margin-top: 0.35rem;
-        transform: rotate(-0.8deg);
-      }
-
-      .stamp-badge {
-        width: 94px;
-        top: -0.4rem;
-        right: -0.2rem;
-      }
-      .stamp-center {
-        font-size: 1.05rem;
-      }
-
-      .section-layout {
-        grid-template-columns: 118px minmax(0, 1fr);
-        gap: 1.5rem;
-      }
-
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .about-quote {
-        transform: rotate(0deg);
-      }
-
-      .social-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 720px) {
-      .section-layout {
-        grid-template-columns: 1fr;
-        gap: 0.75rem;
-      }
-      .section-index {
-        margin: 0;
-      }
-
-      .studies-grid,
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 620px) {
-      .container {
-        width: min(100% - 2rem, var(--max-w));
-      }
-
-      .nav-inner {
-        flex-wrap: wrap;
-        gap: 0.45rem 1rem;
-        padding-block: 0.7rem 0.55rem;
-      }
-
-      .nav-right {
-        width: 100%;
-        justify-content: space-between;
-        gap: 0.75rem;
-        border-top: 1px solid var(--rule-soft);
-        padding-top: 0.45rem;
-      }
-
-      .nav-links {
-        gap: 0.95rem;
-      }
-
-      .nav-links a {
-        padding-block: 0.32rem;
-        font-size: 0.85rem;
-      }
-
-      .nav-loc {
-        font-size: 0.6rem;
-      }
-
-      .hero-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.65rem;
-      }
-
-      .hero-collage {
-        gap: 0.9rem;
-      }
-
-      .collage-workspace {
-        margin-top: 1.5rem;
-      }
-
-      .collage-electronics {
-        width: 92%;
-      }
-
-      .stamp-badge {
-        width: 80px;
-        top: -0.6rem;
-        right: 0;
-      }
-      .stamp-center {
-        font-size: 0.92rem;
-      }
-
-      .study-plate,
-      .venture-card {
-        min-height: 245px;
-      }
-
-      .social-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.65rem;
-      }
-
-      .social-link {
-        min-height: 132px;
-        padding: 0.95rem;
-      }
-
-      /* Full-width balanced final row for 5 social cards on 2-column mobile */
-      .social-link:last-child {
-        grid-column: 1 / -1;
-        min-height: auto;
-        flex-direction: row;
-        align-items: center;
-        gap: 0.9rem;
-      }
-      .social-link:last-child .social-bottom {
-        align-items: center;
-      }
-
-      .social-handle {
-        font-size: 0.59rem;
-      }
-
-      .footer-inner {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-
-    /* ======================================================================
-       Reduced Motion Support
-       ====================================================================== */
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-      .stamp-badge svg {
-        animation: none;
-      }
-      *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
-    }
+    :root{
+      --paper:#f6f0e6;
+      --paper2:#ebe2d2;
+      --ink:#20221c;
+      --ink-soft:#2b2e26;
+      --ink-line:rgba(246,240,230,.16);
+      --ink-muted:#c4c1b6;
+      --muted:#625f55;
+      --green:#c8df78;
+      --coral:#ff684b;
+      --yellow:#f5d35e;
+      --line:rgba(32,34,28,.18);
+      --display:"Lilita One",Impact,sans-serif;
+      --body:"DM Sans",system-ui,sans-serif;
+      --mono:"DM Mono",monospace;
+      --max:1160px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+    a{color:inherit;text-decoration:none}
+    img,svg{display:block;max-width:100%}
+    button,a{-webkit-tap-highlight-color:transparent}
+    a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:4px}
+    .wrap{width:min(calc(100% - 40px),var(--max));margin-inline:auto}
+    .mono{font:500 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:30;background:rgba(246,240,230,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .logo{font:2rem var(--display);letter-spacing:-.02em;line-height:1}
+    .logo i{font-style:normal;color:var(--coral)}
+    .navlinks{display:flex;align-items:center;gap:22px;font-size:.92rem;font-weight:700}
+    .navlinks a:not(.navcta):hover{color:#b8422c}
+    .nav-classes{display:inline-flex;align-items:center;gap:4px}
+    .nav-classes .dot{width:7px;height:7px;border-radius:50%;background:var(--coral);display:inline-block}
+    .lang-toggle{display:inline-flex;align-items:center;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--paper2)}
+    .lang-btn{background:transparent;border:0;padding:6px 12px;font:700 .78rem var(--body);cursor:pointer;display:inline-flex;align-items:center;gap:5px;color:var(--ink);transition:background .15s}
+    .lang-btn.active{background:var(--yellow)}
+    .navcta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--ink);border-radius:999px;font-weight:800;transition:transform .2s,box-shadow .2s,background .2s}
+    .navcta{background:var(--coral);padding:10px 18px}
+    .navcta:hover,.btn:hover{transform:translateY(-3px);box-shadow:4px 5px 0 var(--ink)}
+    .menu{display:none;background:none;border:0;font:inherit;font-size:1.5rem;cursor:pointer;color:var(--ink)}
+
+    /* Hero */
+    .hero{padding:clamp(48px,7vw,92px) 0 clamp(48px,6vw,76px);position:relative}
+    .hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(32px,5vw,72px)}
+    .eyebrow{margin:0 0 18px;color:#4a483f;font:500 .74rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+    h1{font:clamp(3.3rem,6.5vw,5.6rem)/.94 var(--display);letter-spacing:-.02em;margin:0 0 24px}
+    h1 .hl{position:relative;display:inline-block;z-index:0}
+    h1 .hl::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.02em;height:.16em;background:var(--yellow);z-index:-1;border-radius:99px;transform:rotate(-1deg)}
+    .hero-copy{font-size:clamp(1.04rem,1.6vw,1.18rem);max-width:46ch;color:#3d3f36;margin:0 0 24px;line-height:1.6}
+    .pills{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+    .pill{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;font-size:.86rem;font-weight:600;transition:transform .15s,background .15s}
+    a.pill:hover{background:var(--yellow);transform:translateY(-2px)}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:13px}
+    .btn{font-size:.98rem;padding:13px 22px;min-height:50px}
+    .btn-primary{background:var(--coral);color:var(--ink)}
+    .btn-secondary{background:transparent;color:var(--ink)}
+
+    /* Hero Photo Frame */
+    .hero-art{position:relative;display:grid;place-items:center;min-height:480px}
+    .art-blob{position:absolute;inset:-4% -2% 8% 12%;background:var(--green);border-radius:46% 54% 48% 52% / 44% 52% 48% 56%;transform:rotate(5deg);z-index:0}
+    .photo-frame{position:relative;z-index:1;width:min(90%,430px);background:#fff;border:2.5px solid var(--ink);border-radius:26px;padding:12px;box-shadow:10px 12px 0 var(--ink);transform:rotate(-2.2deg);transition:transform .3s}
+    .photo-frame:hover{transform:rotate(-0.5deg)}
+    .photo-frame img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 42%;border-radius:16px}
+    .stamp{position:absolute;right:0;top:14px;z-index:3;width:112px;height:112px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);box-shadow:4px 5px 0 var(--ink);display:grid;place-items:center;transform:rotate(8deg)}
+    .stamp svg{width:94%;height:94%;animation:spin 28s linear infinite}
+    @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+    .floating-tag{position:absolute;left:-2%;bottom:6%;z-index:3;background:var(--coral);border:2px solid var(--ink);border-radius:12px;padding:10px 16px;font:700 .78rem/1.25 var(--mono);letter-spacing:.06em;text-transform:uppercase;box-shadow:5px 6px 0 var(--ink);transform:rotate(4deg)}
+
+    /* What I Do (01) */
+    .what-i-do{background:var(--paper2);border-top:1px solid var(--line);padding:clamp(58px,8vw,96px) 0}
+    .section-index{margin:0 0 12px;color:#4a483f}
+    h2{font:clamp(2.4rem,4.6vw,3.8rem)/.98 var(--display);letter-spacing:-.02em;margin:0 0 16px}
+    .section-intro{font-size:1.04rem;color:var(--muted);max-width:58ch;margin:0 0 32px}
+    .cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:24px;box-shadow:6px 7px 0 var(--ink);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+    .card:hover{transform:translate(-2px,-3px);box-shadow:8px 10px 0 var(--ink)}
+    .card-badge{display:inline-block;align-self:flex-start;padding:5px 11px;border:1.5px solid var(--ink);border-radius:8px;font:500 .7rem var(--mono);margin-bottom:16px}
+    .badge-yellow{background:var(--yellow)}
+    .badge-coral{background:var(--coral)}
+    .badge-green{background:var(--green)}
+    .card h3{font:1.5rem/1.08 var(--display);margin:0 0 10px}
+    .card p{margin:0;font-size:.94rem;color:#42443b}
+    .card-link{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:18px;font-weight:800;font-size:.9rem;color:#b8422c;transition:gap .2s,color .2s}
+    .card-link:hover{color:var(--ink);gap:9px}
+
+    /* Section 02 / Projects */
+    .projects-section{padding:clamp(64px,8vw,100px) 0;background:var(--paper);border-top:1px solid var(--line)}
+    .projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+    .venture-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:2.2rem;min-height:260px;padding:clamp(24px,3vw,36px);border:2px solid var(--ink);transition:transform .25s,box-shadow .25s}
+    .venture-card:hover{transform:translate(-3px,-5px);box-shadow:7px 9px 0 var(--ink)}
+    .venture-novae{background:var(--coral);color:var(--ink);border-radius:14px 30px 14px 24px}
+    .venture-nerd{background:var(--ink);color:var(--paper);border-radius:28px 12px 26px 12px}
+    .venture-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    .venture-domain{font:500 .74rem var(--mono);letter-spacing:.06em;opacity:.9}
+    .venture-arrow{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1.5px solid currentColor;font-size:1.1rem;flex-shrink:0;transition:transform .25s}
+    .venture-card:hover .venture-arrow{transform:translate(3px,-3px)}
+    .venture-name{margin:0 0 10px;font:clamp(1.85rem,3vw,2.45rem)/1.04 var(--display)}
+    .venture-desc{margin:0;max-width:38ch;font-size:1rem;line-height:1.55}
+    .venture-slogan{margin:12px 0 0;font:500 .74rem var(--mono);letter-spacing:.03em;color:var(--yellow)}
+
+    /* Section 03 / Socials */
+    .social-section{background:var(--ink);color:var(--paper);padding:clamp(64px,8vw,100px) 0}
+    .social-section .section-index,.social-section .eyebrow{color:var(--ink-muted)}
+    .social-section h2{color:var(--paper)}
+    .social-section .section-intro{color:var(--ink-muted)}
+    .social-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:28px}
+    .social-link{min-width:0;min-height:146px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:18px;border:1px solid var(--ink-line);border-radius:12px 20px 12px 16px;background:transparent;transition:background .2s,border-color .2s,transform .2s}
+    .social-link:hover{background:var(--ink-soft);border-color:var(--yellow);transform:translateY(-3px)}
+    .social-icon{display:grid;place-items:center;width:36px;height:36px;color:var(--paper)}
+    .social-link:hover .social-icon{color:var(--yellow)}
+    .social-icon svg{width:25px;height:25px}
+    .social-bottom{width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:6px}
+    .social-name{display:block;font-size:.92rem;font-weight:700;color:var(--paper)}
+    .social-handle{display:block;margin-top:3px;color:var(--ink-muted);font:400 .62rem var(--mono);overflow-wrap:anywhere}
+    .social-arrow{color:var(--coral);font-size:.95rem;transition:transform .2s,color .2s}
+    .social-link:hover .social-arrow{color:var(--yellow);transform:translate(2px,-2px)}
+    .social-footnote{margin:18px 0 0;color:var(--ink-muted);font-size:.78rem}
+
+    /* Footer */
+    footer{background:var(--ink);color:var(--ink-muted);border-top:1px solid var(--ink-line);padding:26px 0 34px}
+    .footer-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;font:500 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase}
+    .footer-logo{font:1.6rem var(--display);color:var(--paper);text-transform:none;letter-spacing:-.02em}
+    .footer-logo i{font-style:normal;color:var(--coral)}
+    .footer-links{display:flex;gap:18px;align-items:center}
+    .footer-links a:hover,.footer-top:hover{color:var(--yellow)}
+    .footer-top{color:var(--paper)}
+
+    /* Responsive */
+    @media(max-width:920px){
+      .hero-grid{grid-template-columns:1fr;gap:40px}
+      .hero-art{min-height:auto;max-width:460px;margin-inline:auto;width:100%}
+      .cards-3{grid-template-columns:1fr}
+      .social-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    }
+    @media(max-width:700px){
+      .projects-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:620px){
+      .wrap{width:min(calc(100% - 30px),var(--max))}
+      .nav{min-height:68px;flex-wrap:wrap;padding:12px 0}
+      .menu{display:block}
+      .navlinks{display:none;order:3;width:100%;padding:12px 0 6px;flex-direction:column;align-items:stretch;gap:14px}
+      .navlinks.open{display:flex}
+      .lang-toggle{align-self:flex-start}
+      .navcta{width:100%;text-align:center}
+      .stamp{width:92px;height:92px;right:-6px;top:4px}
+      .floating-tag{left:4px;bottom:10px;font-size:.7rem}
+      .social-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .footer-inner{flex-direction:column;align-items:flex-start}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stamp svg{animation:none}*,*::before,*::after{transition:none!important}}
   </style>
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="superforest.css">
+  <link rel="stylesheet" href="ultimate.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c8df78'/%3E%3Ctext x='12' y='47' font-family='sans-serif' font-weight='800' font-size='42' fill='%2320221c'%3EE%3C/text%3E%3Ccircle cx='48' cy='44' r='5' fill='%23ff684b'/%3E%3C/svg%3E">
 </head>
 <body id="top">
-  <a class="skip-link" href="#main">Skip to main content</a>
-
-  <!-- ============================= NAVIGATION ============================= -->
-  <header class="site-header">
-    <nav class="container nav-inner" aria-label="Primary navigation">
-      <a class="wordmark" href="#top" aria-label="ednalvo. home">
-        ednalvo<span class="wordmark-dot">.</span>
-      </a>
-
-      <div class="nav-right">
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#studies">Studies</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#socials">Socials</a></li>
-        </ul>
-        <span class="nav-loc">Maputo · MOZ</span>
+  <header>
+    <nav class="wrap nav" aria-label="Navegação principal">
+      <a class="logo" href="#top" aria-label="ednalvo. início">ednalvo<i>.</i></a>
+      <button class="menu" id="menuButton" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menu">☰</button>
+      <div class="navlinks" id="navLinks">
+        <a href="#what-i-do" data-i18n="nav_what">O que faço</a>
+        <a class="nav-classes" href="aulas/index.html"><span class="dot" aria-hidden="true"></span><span data-i18n="nav_classes">Aulas</span></a>
+        <a href="#projects" data-i18n="nav_projects">Projectos</a>
+        <a href="#lab" data-lab="nav_lab">Laboratório</a>
+        <a href="#field-notes" data-editorial="nav_notes">Caderno</a>
+        <a href="#socials" data-i18n="nav_socials">Redes</a>
+        <div class="lang-toggle" role="group" aria-label="Seleccionar idioma / Select language">
+          <button type="button" class="lang-btn active" data-lang="pt" aria-pressed="true">🇲🇿 PT</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">🇬🇧 EN</button>
+        </div>
+        <a class="navcta" href="#socials"><span data-i18n="nav_cta">Olá!</span> <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
   </header>
 
-  <main id="main">
-    <!-- ========================== INTRODUCTION / HERO ========================== -->
-    <section class="hero" aria-labelledby="hero-heading">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="hero-label">Teacher · Student · Curious human</p>
-
-            <h1 class="hero-title" id="hero-heading">
-              Hello, I'm <span class="hero-name">Ednalvo.</span>
-            </h1>
-
-            <p class="hero-lead">
-              I teach English, explore ideas, and spend a good deal of time figuring out how things work. Based in Maputo, Mozambique — usually somewhere between a classroom, a circuit, and a good conversation.
-            </p>
-
-            <p class="hero-anchor">English teacher, first and foremost.</p>
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow" data-i18n="hero_eyebrow">Estudante · Professor · Curioso · Maputo, Moçambique</p>
+          <h1 data-i18n-html="hero_title">Olá, sou o<br><span class="hl">António</span><br><span class="hl">Ednalvo.</span></h1>
+          <p class="hero-copy" data-i18n="hero_copy">Estudante de engenharia electrónica e professor de inglês em Maputo. A construir sistemas, a ensinar línguas e a perceber como as coisas funcionam.</p>
+          <div class="pills">
+            <span class="pill" data-i18n="pill_1">Engenharia Electrónica</span>
+            <a class="pill" href="aulas/index.html" data-i18n="pill_2">Ensino de Inglês ↗</a>
+            <span class="pill" data-i18n="pill_3">Código &amp; Ideias</span>
+            <span class="pill" data-i18n="pill_4">Educação em Línguas</span>
           </div>
-
-          <!-- Organic 3-piece editorial collage (no personal portrait required) -->
-          <div class="hero-collage" aria-label="Editorial visual collage of books, workspace, and electronics">
-            <!-- Yellow circular stamp -->
-            <div class="stamp-badge" aria-hidden="true">
-              <svg viewBox="0 0 120 120">
-                <defs>
-                  <path id="stampCirclePath" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0" />
-                </defs>
-                <text fill="#20201D" font-family="DM Mono, monospace" font-size="9.5" font-weight="500" letter-spacing="2.3">
-                  <textPath href="#stampCirclePath" startOffset="2%">
-                    LEARN · MAKE · CONNECT · LEARN · MAKE · CONNECT ·
-                  </textPath>
-                </text>
-              </svg>
-              <span class="stamp-center">e.</span>
-            </div>
-
-            <!-- Piece 1: Books / Library
-                 To use a real photo later, replace the <svg> below with:
-                 <img class="collage-media" src="assets/images/books.jpg" alt="Stack of well-read books in warm light" width="480" height="600" decoding="async" /> -->
-            <figure class="collage-item collage-books">
-              <a class="collage-link" href="#studies-english" aria-label="Books and English language teaching">
-                <svg class="collage-media" viewBox="0 0 400 500" role="img" aria-label="Editorial illustration of a curated stack of hardcover books on a sunlit shelf">
-                  <rect width="400" height="500" fill="#EAE0CF" />
-                  <path d="M55,210 A145,145 0 0,1 345,210 L345,500 L55,500 Z" fill="#F4F0E8" />
-                  <circle cx="290" cy="118" r="46" fill="#F2CF56" opacity="0.85" />
-                  <rect x="34" y="424" width="332" height="16" rx="4" fill="#20201D" />
-                  <g>
-                    <rect x="76" y="382" width="196" height="42" rx="4" fill="#20201D" />
-                    <rect x="86" y="392" width="166" height="6" rx="2" fill="#F4F0E8" opacity="0.6" />
-                    <rect x="92" y="338" width="174" height="44" rx="4" fill="#F15A35" />
-                    <rect x="108" y="355" width="90" height="5" rx="2" fill="#20201D" opacity="0.55" />
-                    <rect x="70" y="298" width="192" height="40" rx="4" fill="#B9D6DC" stroke="#20201D" stroke-width="2" />
-                    <rect x="84" y="313" width="110" height="5" rx="2" fill="#20201D" opacity="0.45" />
-                    <rect x="100" y="262" width="148" height="36" rx="4" fill="#F2CF56" stroke="#20201D" stroke-width="2" />
-                    <path d="M138,262 L138,318 L148,308 L158,318 L158,262 Z" fill="#F15A35" />
-                  </g>
-                  <g transform="rotate(-11 300 424)">
-                    <rect x="278" y="218" width="46" height="206" rx="4" fill="#F4F0E8" stroke="#20201D" stroke-width="2.5" />
-                    <rect x="288" y="242" width="26" height="6" rx="2" fill="#F15A35" />
-                    <rect x="288" y="256" width="20" height="4" rx="2" fill="#20201D" opacity="0.5" />
-                    <rect x="286" y="388" width="30" height="14" rx="2" fill="#20201D" />
-                  </g>
-                  <g transform="rotate(-4 336 424)">
-                    <rect x="318" y="250" width="34" height="174" rx="4" fill="#B9D6DC" stroke="#20201D" stroke-width="2" />
-                    <line x1="326" y1="274" x2="344" y2="274" stroke="#20201D" stroke-width="3" />
-                    <line x1="326" y1="285" x2="340" y2="285" stroke="#20201D" stroke-width="2" opacity="0.6" />
-                  </g>
-                  <path d="M136,262 C132,226 112,202 90,192" fill="none" stroke="#20201D" stroke-width="2.5" stroke-linecap="round" />
-                  <ellipse cx="104" cy="212" rx="18" ry="8" transform="rotate(-32 104 212)" fill="#20201D" />
-                  <ellipse cx="144" cy="222" rx="16" ry="7" transform="rotate(22 144 222)" fill="#B9D6DC" stroke="#20201D" stroke-width="2" />
-                  <text x="28" y="42" font-family="DM Mono, monospace" font-size="13" letter-spacing="1.6" fill="#20201D" opacity="0.72">FIG. 01</text>
-                </svg>
-              </a>
-              <figcaption class="collage-cap"><span>Books &amp; words</span><span>01 ↗</span></figcaption>
-            </figure>
-
-            <!-- Piece 2: Creative Workspace
-                 To use a real photo later, replace the <svg> below with:
-                 <img class="collage-media" src="assets/images/workspace.jpg" alt="Creative desk with open notebook, pen, and coffee" width="500" height="400" decoding="async" /> -->
-            <figure class="collage-item collage-workspace">
-              <a class="collage-link" href="#about" aria-label="Workspace and ideas">
-                <svg class="collage-media" viewBox="0 0 500 400" role="img" aria-label="Editorial top-down illustration of a creative workspace with an open notebook, pencil, sticky tab, and espresso cup">
-                  <rect width="500" height="400" fill="#D5E3E6" />
-                  <pattern id="deskDots" width="32" height="32" patternUnits="userSpaceOnUse">
-                    <circle cx="16" cy="16" r="1.4" fill="#20201D" opacity="0.16" />
-                  </pattern>
-                  <rect width="500" height="400" fill="url(#deskDots)" />
-                  <rect x="66" y="76" width="292" height="248" rx="10" transform="rotate(-4 212 200)" fill="#20201D" opacity="0.12" />
-                  <g transform="rotate(-4 210 194)">
-                    <rect x="60" y="68" width="292" height="248" rx="8" fill="#F4F0E8" stroke="#20201D" stroke-width="2.5" />
-                    <line x1="206" y1="68" x2="206" y2="316" stroke="#20201D" stroke-width="2" opacity="0.45" />
-                    <rect x="342" y="106" width="24" height="42" rx="3" fill="#F15A35" stroke="#20201D" stroke-width="2" />
-                    <g stroke="#20201D" stroke-width="2.2" stroke-linecap="round" opacity="0.42">
-                      <line x1="84" y1="112" x2="178" y2="112" />
-                      <line x1="84" y1="136" x2="162" y2="136" />
-                      <line x1="84" y1="160" x2="184" y2="160" />
-                      <line x1="84" y1="184" x2="148" y2="184" />
-                      <line x1="84" y1="224" x2="176" y2="224" />
-                      <line x1="84" y1="248" x2="136" y2="248" />
-                    </g>
-                    <rect x="82" y="196" width="88" height="14" rx="3" fill="#F2CF56" opacity="0.88" />
-                    <circle cx="278" cy="158" r="34" fill="none" stroke="#F15A35" stroke-width="3" />
-                    <path d="M232,232 Q256,204 280,232 T328,232" fill="none" stroke="#20201D" stroke-width="2.6" stroke-linecap="round" />
-                    <line x1="234" y1="264" x2="316" y2="264" stroke="#20201D" stroke-width="2" opacity="0.4" />
-                    <line x1="234" y1="282" x2="292" y2="282" stroke="#20201D" stroke-width="2" opacity="0.4" />
-                  </g>
-                  <g transform="rotate(24 275 330)">
-                    <rect x="130" y="320" width="210" height="16" rx="3" fill="#F2CF56" stroke="#20201D" stroke-width="2" />
-                    <polygon points="340,320 368,328 340,336" fill="#EFE0CC" stroke="#20201D" stroke-width="2" />
-                    <polygon points="359,325 368,328 359,331" fill="#20201D" />
-                    <rect x="112" y="320" width="20" height="16" rx="2" fill="#F15A35" stroke="#20201D" stroke-width="2" />
-                  </g>
-                  <circle cx="420" cy="240" r="46" fill="#20201D" opacity="0.1" />
-                  <rect x="448" y="228" width="24" height="16" rx="7" fill="#FFFFFF" stroke="#20201D" stroke-width="2.5" />
-                  <circle cx="416" cy="236" r="40" fill="#FFFFFF" stroke="#20201D" stroke-width="2.5" />
-                  <circle cx="416" cy="236" r="28" fill="#2E2620" />
-                  <path d="M402,226 A18,18 0 0,1 428,220" fill="none" stroke="#F4F0E8" stroke-width="2.5" stroke-linecap="round" opacity="0.45" />
-                  <text x="26" y="38" font-family="DM Mono, monospace" font-size="13" letter-spacing="1.6" fill="#20201D" opacity="0.72">FIG. 02</text>
-                </svg>
-              </a>
-              <figcaption class="collage-cap"><span>Desk &amp; notebooks</span><span>02 ↗</span></figcaption>
-            </figure>
-
-            <!-- Piece 3: Electronic Circuit Board
-                 To use a real photo later, replace the <svg> below with:
-                 <img class="collage-media" src="assets/images/electronics.jpg" alt="Close-up of an electronic circuit board and microchip" width="480" height="360" decoding="async" /> -->
-            <figure class="collage-item collage-electronics">
-              <a class="collage-link" href="#studies-electronics" aria-label="Electronics and telecommunications study">
-                <svg class="collage-media" viewBox="0 0 480 360" role="img" aria-label="Editorial illustration of an electronic circuit board with copper traces, a central microchip, capacitor, and indicator">
-                  <rect width="480" height="360" fill="#20201D" />
-                  <pattern id="pcbGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-                    <path d="M24 0 L0 0 0 24" fill="none" stroke="#F4F0E8" stroke-width="0.6" opacity="0.08" />
-                  </pattern>
-                  <rect width="480" height="360" fill="url(#pcbGrid)" />
-                  <g fill="#20201D" stroke="#F2CF56" stroke-width="3">
-                    <circle cx="28" cy="28" r="9" />
-                    <circle cx="452" cy="28" r="9" />
-                    <circle cx="28" cy="332" r="9" />
-                    <circle cx="452" cy="332" r="9" />
-                  </g>
-                  <g fill="none" stroke="#F2CF56" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.88">
-                    <path d="M72,110 L146,110 L176,140" />
-                    <path d="M72,148 L128,148 L152,172 L176,172" />
-                    <path d="M72,214 L138,214 L176,196" />
-                    <path d="M304,142 L352,142 L386,108 L412,108" />
-                    <path d="M304,174 L374,174 L412,174" />
-                    <path d="M304,206 L346,206 L380,240 L412,240" />
-                    <path d="M214,242 L214,292 L160,292" />
-                    <path d="M242,242 L242,306 L312,306" />
-                    <path d="M240,108 L240,66 L326,66" />
-                  </g>
-                  <path d="M74,274 L134,274 L182,226" fill="none" stroke="#B9D6DC" stroke-width="2.6" stroke-linecap="round" />
-                  <g fill="#F4F0E8" stroke="#F2CF56" stroke-width="2">
-                    <circle cx="72" cy="110" r="6" />
-                    <circle cx="72" cy="148" r="6" />
-                    <circle cx="72" cy="214" r="6" />
-                    <circle cx="412" cy="108" r="6" />
-                    <circle cx="412" cy="174" r="6" />
-                    <circle cx="412" cy="240" r="6" />
-                    <circle cx="326" cy="66" r="6" />
-                  </g>
-                  <g>
-                    <g fill="#B9D6DC">
-                      <rect x="166" y="130" width="16" height="8" rx="1" />
-                      <rect x="166" y="156" width="16" height="8" rx="1" />
-                      <rect x="166" y="182" width="16" height="8" rx="1" />
-                      <rect x="166" y="208" width="16" height="8" rx="1" />
-                      <rect x="298" y="130" width="16" height="8" rx="1" />
-                      <rect x="298" y="156" width="16" height="8" rx="1" />
-                      <rect x="298" y="182" width="16" height="8" rx="1" />
-                      <rect x="298" y="208" width="16" height="8" rx="1" />
-                      <rect x="206" y="96" width="8" height="16" rx="1" />
-                      <rect x="236" y="96" width="8" height="16" rx="1" />
-                      <rect x="266" y="96" width="8" height="16" rx="1" />
-                      <rect x="206" y="232" width="8" height="16" rx="1" />
-                      <rect x="236" y="232" width="8" height="16" rx="1" />
-                      <rect x="266" y="232" width="8" height="16" rx="1" />
-                    </g>
-                    <rect x="180" y="110" width="120" height="124" rx="8" fill="#2E2E2A" stroke="#F4F0E8" stroke-width="2" />
-                    <circle cx="198" cy="128" r="5" fill="#F15A35" />
-                    <text x="200" y="176" font-family="DM Mono, monospace" font-size="14" letter-spacing="1.2" fill="#F4F0E8">RF-05</text>
-                    <text x="200" y="196" font-family="DM Mono, monospace" font-size="11" letter-spacing="1" fill="#B9D6DC">MPM · TX</text>
-                  </g>
-                  <rect x="92" y="260" width="52" height="28" rx="14" fill="#F15A35" stroke="#F4F0E8" stroke-width="1.5" />
-                  <line x1="108" y1="260" x2="108" y2="288" stroke="#20201D" stroke-width="3" />
-                  <line x1="128" y1="260" x2="128" y2="288" stroke="#F2CF56" stroke-width="3" />
-                  <circle cx="384" cy="292" r="10" fill="#B9D6DC" />
-                  <circle cx="384" cy="292" r="17" fill="none" stroke="#B9D6DC" stroke-width="1.5" opacity="0.5" />
-                  <text x="54" y="42" font-family="DM Mono, monospace" font-size="13" letter-spacing="1.6" fill="#F4F0E8" opacity="0.72">FIG. 03</text>
-                </svg>
-              </a>
-              <figcaption class="collage-cap"><span>Circuits &amp; signals</span><span>03 ↗</span></figcaption>
-            </figure>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#socials"><span data-i18n="hero_btn1">Vamos conversar</span> <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-secondary" href="aulas/index.html" data-i18n="hero_btn2">Aulas de inglês</a>
           </div>
         </div>
 
-        <div class="hero-bottom">
-          <span>A working record of interests, studies &amp; pursuits</span>
-          <a class="scroll-cue" href="#about">
-            Explore the index
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M12 4v15M6 13l6 6 6-6" />
+        <div class="hero-art">
+          <div class="art-blob" aria-hidden="true"></div>
+          <div class="stamp" aria-hidden="true">
+            <svg class="stamp-ring" viewBox="0 0 120 120" aria-hidden="true">
+              <defs><path id="stampPath" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"></path></defs>
+              <text fill="#20221c" font-family="DM Mono, monospace" font-size="9.5" font-weight="500" letter-spacing="1.6">
+                <textpath id="stampText" href="#stampPath" startOffset="2%">MAPUTO, MZ · ESTUDANTE &amp; PROFESSOR · </textpath>
+              </text>
             </svg>
+            <svg class="sky-symbol sun-symbol" viewBox="0 0 64 64" aria-hidden="true">
+              <g stroke="#8C4B23" stroke-width="3.5" stroke-linecap="round"><path d="M32 5v7M32 52v7M5 32h7M52 32h7M13 13l5 5M46 46l5 5M51 13l-5 5M18 46l-5 5"/></g>
+              <circle cx="32" cy="32" r="14" fill="#F5B83D" stroke="#8C4B23" stroke-width="3"/><circle cx="27" cy="29" r="2" fill="#20221C"/><circle cx="37" cy="29" r="2" fill="#20221C"/><path d="M27 36q5 5 10 0" fill="none" stroke="#20221C" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <svg class="sky-symbol moon-symbol" viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M43 8A25 25 0 1 0 56 43 22 22 0 0 1 43 8Z" fill="#F4F0E8" stroke="#566A32" stroke-width="3" stroke-linejoin="round"/><circle cx="23" cy="31" r="2" fill="#566A32"/><circle cx="33" cy="31" r="2" fill="#566A32"/><path d="M24 38q5 4 9 0" fill="none" stroke="#566A32" stroke-width="2.5" stroke-linecap="round"/><path d="m47 14 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#F5B83D"/>
+            </svg>
+            <svg class="stamp-fox" viewBox="0 0 100 86" aria-hidden="true">
+              <path d="M19 55C4 48 5 28 17 22c-2 13 8 15 18 14" fill="#C94F38" stroke="#20221C" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M24 39 18 9 39 24 51 20 76 8 72 38Q82 53 68 65L51 75 34 65Q20 56 24 39Z" fill="#E8753C" stroke="#20221C" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M18 9 34 24 26 31Z" fill="#F5D35E"/><path d="M76 8 58 25 69 30Z" fill="#F5D35E"/>
+              <path d="M29 49Q37 39 49 48Q61 39 70 49L65 62 50 72 35 62Z" fill="#F4F0E8" stroke="#20221C" stroke-width="2.5" stroke-linejoin="round"/>
+              <ellipse cx="37" cy="42" rx="3" ry="4" fill="#20221C"/><ellipse cx="61" cy="42" rx="3" ry="4" fill="#20221C"/><path d="m46 52 4-3 4 3-4 4Z" fill="#20221C"/><path d="M46 58q4 4 8 0" fill="none" stroke="#20221C" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="photo-frame">
+            <img src="IMG_0041.jpg" alt="António Ednalvo Mário Matsinhe ao ar livre em Maputo" fetchpriority="high" decoding="async">
+          </div>
+          <div class="floating-tag" data-i18n-html="floating_tag">Engenharia<br>&amp; Inglês</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / WHAT I DO -->
+    <section class="what-i-do" id="what-i-do">
+      <div class="wrap">
+        <p class="section-index mono" data-i18n="what_index">01 / O que eu faço</p>
+        <div class="cards-3">
+          <article class="card">
+            <span class="card-badge badge-yellow" data-i18n="c1_badge">01 · Engenharia Electrónica</span>
+            <h3 data-i18n="c1_title">Circuitos &amp; Sistemas</h3>
+            <p data-i18n="c1_desc">Estudante na Universidade Pedagógica de Maputo (5.º ano, Telecomunicações). A explorar electrónica, microcontroladores e computação.</p>
+          </article>
+          <article class="card">
+            <span class="card-badge badge-coral" data-i18n="c2_badge">02 · Ensino de Inglês</span>
+            <h3 data-i18n="c2_title">Aulas Práticas de Inglês</h3>
+            <p data-i18n="c2_desc">Estudante de Ensino de Inglês na UEM. Ajudo alunos a ganhar confiança para falar inglês na vida real através de aulas online ao vivo.</p>
+            <a class="card-link" href="aulas/index.html" data-i18n="c2_link">Ver aulas e horários ↗</a>
+          </article>
+          <article class="card">
+            <span class="card-badge badge-green" data-i18n="c3_badge">03 · Curiosidade &amp; Projectos</span>
+            <h3 data-i18n="c3_title">Ideias &amp; Aprendizagem</h3>
+            <p data-i18n="c3_desc">A construir projectos, a ler sobre linguística e a explorar como as pessoas comunicam, aprendem e transformam ideias em acção.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / PROJECTS -->
+    <section class="projects-section" id="projects" aria-labelledby="projects-heading">
+      <div class="wrap">
+        <p class="section-index mono" data-i18n="proj_index">02 / Projectos</p>
+        <h2 id="projects-heading" data-i18n="proj_title">As ideias são melhores quando postas em prática.</h2>
+        <p class="section-intro" data-i18n="proj_intro">Duas direcções contínuas onde aprendizagem, comunicação e sistemas práticos se encontram.</p>
+
+        <div class="projects-grid">
+          <a class="venture-card venture-novae" href="https://novaeratio.com/" target="_blank" rel="noopener noreferrer" aria-label="Novae Ratio — abre novaeratio.com num novo separador">
+            <div class="venture-top">
+              <span class="venture-domain">novaeratio.com</span>
+              <span class="venture-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div>
+              <h3 class="venture-name">Novae Ratio</h3>
+              <p class="venture-desc" data-i18n="novae_desc">Uma iniciativa para transformar ideias em acção.</p>
+            </div>
+          </a>
+
+          <a class="venture-card venture-nerd" href="https://nerditout.com/" target="_blank" rel="noopener noreferrer" aria-label="Nerd It Out — abre nerditout.com num novo separador">
+            <div class="venture-top">
+              <span class="venture-domain">nerditout.com</span>
+              <span class="venture-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div>
+              <h3 class="venture-name">Nerd It Out</h3>
+              <p class="venture-desc" data-i18n="nerd_desc">Uma comunidade para geeks, tecnologia, ideias e tudo o que vale a pena explorar.</p>
+              <p class="venture-slogan" data-i18n="nerd_slogan">For geeks. About geeks. By geeks.</p>
+            </div>
           </a>
         </div>
       </div>
     </section>
 
-    <div class="container"><hr class="section-rule" /></div>
-
-    <!-- =============================== ABOUT =============================== -->
-    <section class="content-section" id="about" aria-labelledby="about-heading">
-      <div class="container section-layout">
-        <p class="section-index">01 / About</p>
-        <div class="section-main">
-          <p class="eyebrow">A brief introduction</p>
-          <h2 class="section-heading" id="about-heading">A little about me.</h2>
-
-          <div class="about-grid">
-            <div class="about-copy">
-              <p>
-                I'm <strong>António Ednalvo Mário Matsinhe</strong>. Teaching English is my main thing: I enjoy helping people build confidence, find their voice, and make the language part of their everyday lives.
-              </p>
-              <p>
-                Beyond the classroom, I'm drawn to electronics, telecommunications, technology, and the structures behind how people communicate and make decisions — especially projects that bring people and ideas together into something concrete.
-              </p>
+    <!-- 03 / INTERACTIVE LAB -->
+    <section class="living-lab" id="lab" aria-labelledby="lab-heading">
+      <div class="wrap">
+        <div class="lab-heading-row">
+          <div><p class="section-index mono" data-lab="kicker">03 / Laboratório interactivo</p><h2 id="lab-heading" data-lab="title">Não fiques só a ler. Experimenta.</h2></div>
+          <p class="lab-intro" data-lab="intro">Pequenas experiências para explorar ideias com as mãos: uma onda, uma frase, uma decisão.</p>
+        </div>
+        <div class="lab-switch" role="tablist" aria-label="Experiências">
+          <button class="lab-tab active" type="button" role="tab" aria-selected="true" data-lab-tab="signal">∿ <span data-lab="tab_signal">Sinal</span></button>
+          <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab-tab="language">Aa <span data-lab="tab_language">Linguagem</span></button>
+          <button class="lab-tab" type="button" role="tab" aria-selected="false" data-lab-tab="systems">↗ <span data-lab="tab_systems">Sistemas</span></button>
+        </div>
+        <div class="lab-stage">
+          <article class="lab-panel active" data-lab-panel="signal" role="tabpanel">
+            <div class="lab-panel-copy"><span class="lab-label mono" data-lab="signal_label">EXPERIÊNCIA 01 / ONDA</span><h3 data-lab="signal_title">Vê o sinal mudar.</h3><p data-lab="signal_text">Explora um sistema linear: a entrada atravessa um bloco de ganho e produz uma saída proporcional. Altera o sinal e observa as duas formas de onda em tempo real.</p>
+              <label class="lab-control"><span><span data-lab="frequency">Frequência</span><output id="frequencyValue">2.0 Hz</output></span><input id="frequencySlider" type="range" min="1" max="8" step="0.5" value="2" aria-label="Frequência da onda"></label>
+              <label class="lab-control"><span><span data-lab="amplitude">Amplitude</span><output id="amplitudeValue">40%</output></span><input id="amplitudeSlider" type="range" min="10" max="48" step="2" value="40" aria-label="Amplitude da onda"></label>
+              <label class="lab-control"><span><span data-lab="gain">Ganho do sistema</span><output id="gainValue">0.8×</output></span><input id="gainSlider" type="range" min="0.2" max="1.5" step="0.1" value="0.8" aria-label="Ganho do sistema"></label>
             </div>
-
-            <blockquote class="about-quote">
-              <p class="about-quote-meta">Field note / 01</p>
-              <p>“Curiosity is a good excuse to go down another rabbit hole.”</p>
-              <span class="about-quote-tag">Personal principle · Maputo</span>
-            </blockquote>
-          </div>
+            <div class="wave-wrap"><canvas id="waveCanvas" aria-label="Comparação interactiva entre sinal de entrada e saída de um sistema linear"></canvas><div class="wave-meta"><span class="mono" data-lab="live_signal">ENTRADA → SISTEMA → SAÍDA</span><span id="waveReadout">2.0 Hz · ganho 0.8×</span></div><div class="wave-legend"><span><i class="legend-input"></i><span data-lab="input_signal">Entrada</span></span><span><i class="legend-output"></i><span data-lab="output_signal">Saída</span></span></div><p class="lab-mini-note" data-lab="linear_note">Modelo ideal: a saída é proporcional à entrada. Aqui observas ganho, não um circuito físico completo.</p></div>
+          </article>
+          <article class="lab-panel" data-lab-panel="language" role="tabpanel" hidden>
+            <div class="lab-panel-copy"><span class="lab-label mono" data-lab="language_label">EXPERIÊNCIA 02 / LINGUAGEM</span><h3 data-lab="language_title">Uma frase é um sistema.</h3><p data-lab="language_text">Escolhe uma frase e observa como sujeito, acção e objecto ajudam a organizar o significado.</p>
+              <div class="language-mode" role="group" aria-label="Modo de linguagem"><button class="language-mode-button active" type="button" data-language-mode="read" data-lab="read_mode">Ler / analisar</button><button class="language-mode-button" type="button" data-language-mode="write" data-lab="write_mode">Escrever</button></div><div class="sentence-picker"><button class="sentence-option active" data-sentence="0" type="button">The engineer tests the circuit.</button><button class="sentence-option" data-sentence="1" type="button">The student explains the idea.</button><button class="sentence-option" data-sentence="2" type="button">Signals carry information.</button></div><label class="language-writing" id="languageWriting"><span data-lab="write_prompt">Escreve uma frase para analisar</span><textarea id="languageInput" rows="3" placeholder="The engineer tests the circuit.">The engineer tests the circuit.</textarea><button class="language-apply" id="analyseSentence" type="button" data-lab="analyse_button">Analisar frase ↗</button></label>
+              <p class="lab-feedback" id="sentenceInsight" aria-live="polite">Quem? The engineer · Acção? tests · O quê? the circuit.</p>
+            </div>
+            <div class="sentence-board" id="sentenceBoard"><div class="sentence-part subject"><span data-lab="subject">SUJEITO / QUEM?</span><strong id="sentenceSubject">The engineer</strong></div><div class="sentence-part verb"><span data-lab="action">ACÇÃO / O QUE FAZ?</span><strong id="sentenceVerb">tests</strong></div><div class="sentence-part object"><span data-lab="object">COMPLEMENTO / O QUÊ?</span><strong id="sentenceObject">the circuit</strong></div><div class="sentence-flow" aria-hidden="true">→ <span>→</span></div></div>
+          </article>
+          <article class="lab-panel" data-lab-panel="systems" role="tabpanel" hidden>
+            <div class="lab-panel-copy"><span class="lab-label mono" data-lab="systems_label">EXPERIÊNCIA 03 / DECISÃO</span><h3 data-lab="systems_title">Transforma observação em acção.</h3><p data-lab="systems_text">Experimenta uma sequência simples de resolução de problemas. Escolhe uma situação para ver como uma pergunta concreta conduz a uma acção verificável.</p>
+              <div class="system-choices"><button type="button" class="system-choice active" data-problem="communication" data-lab="problem_communication">A comunicação falha</button><button type="button" class="system-choice" data-problem="delay" data-lab="problem_delay">Há atrasos recorrentes</button><button type="button" class="system-choice" data-problem="learning" data-lab="problem_learning">A aprendizagem não avança</button></div>
+            </div>
+            <div class="system-path" aria-live="polite"><div class="system-step"><span>01</span><small data-lab="observe">OBSERVAR</small><strong id="systemObserve">As instruções são interpretadas de formas diferentes.</strong></div><div class="system-connector">↓</div><div class="system-step"><span>02</span><small data-lab="structure">ESTRUTURAR</small><strong id="systemStructure">Identificar onde a mensagem perde clareza.</strong></div><div class="system-connector">↓</div><div class="system-step system-step-action"><span>03</span><small data-lab="act">AGIR</small><strong id="systemAct">Testar uma instrução mais clara e verificar o resultado.</strong></div></div>
+          </article>
         </div>
+        <p class="lab-footnote"><span class="field-dot" aria-hidden="true"></span><span data-lab="footnote">Experiências simples, feitas para explorar — não substituir uma análise técnica completa.</span></p>
       </div>
     </section>
 
-    <div class="container"><hr class="section-rule" /></div>
-
-    <!-- ======================== ACADEMIC BACKGROUND ======================== -->
-    <section class="content-section" id="studies" aria-labelledby="studies-heading">
-      <div class="container section-layout">
-        <p class="section-index">02 / Studies</p>
-        <div class="section-main">
-          <p class="eyebrow">The academic side</p>
-          <h2 class="section-heading" id="studies-heading">Currently studying.</h2>
-          <p class="section-intro">
-            Language and engineering approach problems differently. I'm interested in what each field teaches about communication, systems, and practical work.
-          </p>
-
-          <div class="studies-grid">
-            <article class="study-plate study-electronics" id="studies-electronics">
-              <div class="study-content">
-                <span class="study-tag">Systems &amp; signals</span>
-                <h3 class="study-title">Electronic Engineering</h3>
-                <p class="study-meta">Fifth year · Telecommunications focus</p>
-              </div>
-              <p class="study-uni">Universidade Pedagógica de Maputo</p>
-
-              <svg class="study-art" viewBox="0 0 260 180" aria-hidden="true">
-                <g fill="none" stroke="#20201D" stroke-width="2.2" stroke-linecap="round">
-                  <path d="M10,120 Q45,40 80,120 T150,120 T220,120 T260,120" />
-                  <path d="M10,145 Q45,95 80,145 T150,145 T220,145 T260,145" opacity="0.55" />
-                  <circle cx="190" cy="60" r="22" />
-                  <circle cx="190" cy="60" r="42" stroke-dasharray="6 8" />
-                  <circle cx="190" cy="60" r="4" fill="#20201D" />
-                </g>
-              </svg>
-            </article>
-
-            <article class="study-plate study-english" id="studies-english">
-              <div class="study-content">
-                <span class="study-tag">Language &amp; people</span>
-                <h3 class="study-title">English Language Teaching</h3>
-                <p class="study-meta">Third year · Language, learning, and classroom practice</p>
-              </div>
-              <p class="study-uni">Universidade Eduardo Mondlane · UEM</p>
-
-              <svg class="study-art" viewBox="0 0 260 180" aria-hidden="true">
-                <text x="26" y="156" font-family="Playfair Display, Georgia, serif" font-style="italic" font-weight="700" font-size="148" fill="#20201D">Aa</text>
-                <line x1="20" y1="158" x2="246" y2="158" stroke="#20201D" stroke-width="2" stroke-dasharray="6 6" />
-              </svg>
-            </article>
+    <!-- 04 / FIELD NOTES: evidence of work in progress, not inflated claims -->
+    <section class="field-notes" id="field-notes" aria-labelledby="field-notes-heading">
+      <div class="wrap">
+        <div class="field-head">
+          <div>
+            <p class="section-index mono" data-editorial="notes_kicker">03 / Caderno de campo</p>
+            <h2 id="field-notes-heading" data-editorial="notes_title">Aprender é melhor quando deixa vestígios.</h2>
           </div>
+          <p class="field-intro" data-editorial="notes_intro">Um registo de experiências, perguntas e trabalho em progresso. Não um catálogo de promessas — um lugar para mostrar o que estou a descobrir e a construir.</p>
         </div>
+        <div class="field-grid">
+          <article class="field-card field-tech">
+            <div class="field-card-top"><span class="field-symbol" aria-hidden="true">∿</span><span class="mono" data-editorial="notes_01_meta">01 / Sinais & sistemas</span></div>
+            <h3 data-editorial="notes_01_title">Do princípio ao circuito</h3>
+            <p data-editorial="notes_01_text">Electrónica, telecomunicações e experiências físicas: compreender a teoria, testar uma ideia e documentar o que realmente acontece.</p>
+            <a href="mailto:ednalvo@novaeratio.com?subject=Engenharia%20e%20experi%C3%AAncias" class="field-link"><span data-editorial="notes_01_link">Conversar sobre engenharia</span><span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="field-card field-language">
+            <div class="field-card-top"><span class="field-symbol" aria-hidden="true">Aa</span><span class="mono" data-editorial="notes_02_meta">02 / Linguagem & aprendizagem</span></div>
+            <h3 data-editorial="notes_02_title">Conhecimento em uso</h3>
+            <p data-editorial="notes_02_text">Como transformar uma explicação em compreensão — e compreensão em capacidade de comunicar, decidir e agir.</p>
+            <a href="aulas/index.html" class="field-link"><span data-editorial="notes_02_link">Ver as aulas de inglês</span><span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="field-card field-systems">
+            <div class="field-card-top"><span class="field-symbol" aria-hidden="true">↗</span><span class="mono" data-editorial="notes_03_meta">03 / Sistemas & acção</span></div>
+            <h3 data-editorial="notes_03_title">Observar. Estruturar. Melhorar.</h3>
+            <p data-editorial="notes_03_text">O interesse por negócios começa com perguntas concretas: onde se perde tempo, onde a comunicação falha e que mudança prática pode ajudar.</p>
+            <a href="https://novaeratio.com/" target="_blank" rel="noopener noreferrer" class="field-link"><span data-editorial="notes_03_link">Explorar Novae Ratio</span><span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+        <div class="field-bottom"><span class="field-dot" aria-hidden="true"></span><p data-editorial="notes_footer">Em construção, com intenção. Vou acrescentando trabalho real à medida que o faço.</p></div>
       </div>
     </section>
 
-    <div class="container"><hr class="section-rule" /></div>
-
-    <!-- ================ PROJECTS: NOVAE RATIO & NERD IT OUT ================ -->
-    <section class="content-section" id="projects" aria-labelledby="projects-heading">
-      <div class="container section-layout">
-        <p class="section-index">03 / Projects</p>
-        <div class="section-main">
-          <p class="eyebrow">Things I'm building</p>
-          <h2 class="section-heading" id="projects-heading">Ideas are better when put to work.</h2>
-          <p class="section-intro">
-            A couple of ongoing directions where learning, communication, and practical systems meet.
-          </p>
-
-          <div class="projects-grid">
-            <a class="venture-card venture-novae" href="https://novaeratio.com" target="_blank" rel="noopener noreferrer" aria-label="Novae Ratio — opens novaeratio.com in a new tab">
-              <div class="venture-top">
-                <span class="venture-domain">novaeratio.com</span>
-                <span class="venture-arrow" aria-hidden="true">↗</span>
-              </div>
-              <div>
-                <h3 class="venture-name">Novae Ratio</h3>
-                <p class="venture-desc">A venture for turning ideas into action.</p>
-              </div>
-            </a>
-
-            <a class="venture-card venture-nerd" href="https://nerditout.com" target="_blank" rel="noopener noreferrer" aria-label="Nerd It Out — opens nerditout.com in a new tab">
-              <div class="venture-top">
-                <span class="venture-domain">nerditout.com</span>
-                <span class="venture-arrow" aria-hidden="true">↗</span>
-              </div>
-              <div>
-                <h3 class="venture-name">Nerd It Out</h3>
-                <p class="venture-desc">A community for geeks, technology, ideas, and everything worth nerding out about.</p>
-                <p class="venture-slogan">For geeks. About geeks. By geeks.</p>
-              </div>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================= SOCIALS ============================= -->
+    <!-- 04 / SOCIALS -->
     <section class="social-section" id="socials" aria-labelledby="socials-heading">
-      <div class="container section-layout">
-        <p class="section-index">04 / Socials</p>
-        <div class="section-main">
-          <p class="eyebrow">Elsewhere on the internet</p>
-          <h2 class="section-heading" id="socials-heading">Find me elsewhere.</h2>
-          <p class="section-intro">
-            Follow the work, the experiments, and whatever I'm currently exploring. Choose a platform to visit the profile.
-          </p>
+      <div class="wrap">
+        <p class="section-index mono" data-i18n="soc_index">05 / Redes Sociais</p>
+        <h2 id="socials-heading" data-i18n="soc_title">Encontra-me noutros sítios.</h2>
+        <p class="section-intro" data-i18n="soc_intro">Acompanha o trabalho, as experiências e o que estou a explorar neste momento. Escolhe uma plataforma para visitar o perfil.</p>
 
-          <div class="social-grid">
-            <a class="social-link" href="https://github.com/Ednalvo" target="_blank" rel="noopener noreferrer" aria-label="GitHub, @Ednalvo">
-              <span class="social-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
-                </svg>
-              </span>
-              <span class="social-bottom">
-                <span>
-                  <span class="social-name">GitHub</span>
-                  <span class="social-handle">@Ednalvo</span>
-                </span>
-                <span class="social-arrow" aria-hidden="true">↗</span>
-              </span>
-            </a>
+        <div class="social-grid">
+          <a class="social-link" href="https://github.com/Ednalvo" target="_blank" rel="noopener noreferrer" aria-label="GitHub, @Ednalvo">
+            <span class="social-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
+              </svg>
+            </span>
+            <span class="social-bottom">
+              <span><span class="social-name">GitHub</span><span class="social-handle">@Ednalvo</span></span>
+              <span class="social-arrow" aria-hidden="true">↗</span>
+            </span>
+          </a>
 
-            <a class="social-link" href="https://www.youtube.com/@AntonioEdnalvo" target="_blank" rel="noopener noreferrer" aria-label="YouTube, @Antonio Ednalvo">
-              <span class="social-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M23.5 6.2a3 3 0 0 0-2.1-2.12C19.55 3.57 12 3.57 12 3.57s-7.55 0-9.4.51A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.12c1.85.51 9.4.51 9.4.51s7.55 0 9.4-.51a3 3 0 0 0 2.1-2.12A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8ZM9.55 15.6V8.4L15.82 12l-6.27 3.6Z" />
-                </svg>
-              </span>
-              <span class="social-bottom">
-                <span>
-                  <span class="social-name">YouTube</span>
-                  <span class="social-handle">@Antonio Ednalvo</span>
-                </span>
-                <span class="social-arrow" aria-hidden="true">↗</span>
-              </span>
-            </a>
+          <a class="social-link" href="https://www.youtube.com/@AntonioEdnalvo" target="_blank" rel="noopener noreferrer" aria-label="YouTube, @antonioednalvo">
+            <span class="social-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.12C19.55 3.57 12 3.57 12 3.57s-7.55 0-9.4.51A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.12c1.85.51 9.4.51 9.4.51s7.55 0 9.4-.51a3 3 0 0 0 2.1-2.12A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8ZM9.55 15.6V8.4L15.82 12l-6.27 3.6Z"></path>
+              </svg>
+            </span>
+            <span class="social-bottom">
+              <span><span class="social-name">YouTube</span><span class="social-handle">@antonioednalvo</span></span>
+              <span class="social-arrow" aria-hidden="true">↗</span>
+            </span>
+          </a>
 
-            <a class="social-link" href="https://www.facebook.com/AntonioEdnalvo1" target="_blank" rel="noopener noreferrer" aria-label="Facebook, @AntonioEdnalvo1">
-              <span class="social-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.03 1.79-4.71 4.54-4.71 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.88v2.28h3.34l-.53 3.49h-2.81V24C19.61 23.1 24 18.1 24 12.07Z" />
-                </svg>
-              </span>
-              <span class="social-bottom">
-                <span>
-                  <span class="social-name">Facebook</span>
-                  <span class="social-handle">@AntonioEdnalvo1</span>
-                </span>
-                <span class="social-arrow" aria-hidden="true">↗</span>
-              </span>
-            </a>
+          <a class="social-link" href="https://www.facebook.com/AntonioEdnalvo1" target="_blank" rel="noopener noreferrer" aria-label="Facebook, @AntonioEdnalvo1">
+            <span class="social-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.03 1.79-4.71 4.54-4.71 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.88v2.28h3.34l-.53 3.49h-2.81V24C19.61 23.1 24 18.1 24 12.07Z"></path>
+              </svg>
+            </span>
+            <span class="social-bottom">
+              <span><span class="social-name">Facebook</span><span class="social-handle">@AntonioEdnalvo1</span></span>
+              <span class="social-arrow" aria-hidden="true">↗</span>
+            </span>
+          </a>
 
-            <a class="social-link" href="https://www.instagram.com/antonioednalvo/" target="_blank" rel="noopener noreferrer" aria-label="Instagram, @antonioednalvo">
-              <span class="social-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                  <rect x="3" y="3" width="18" height="18" rx="5" />
-                  <circle cx="12" cy="12" r="4" />
-                  <circle cx="17.5" cy="6.7" r="1" fill="currentColor" stroke="none" />
-                </svg>
-              </span>
-              <span class="social-bottom">
-                <span>
-                  <span class="social-name">Instagram</span>
-                  <span class="social-handle">@antonioednalvo</span>
-                </span>
-                <span class="social-arrow" aria-hidden="true">↗</span>
-              </span>
-            </a>
+          <a class="social-link" href="https://www.instagram.com/antonioednalvo/" target="_blank" rel="noopener noreferrer" aria-label="Instagram, @antonioednalvo">
+            <span class="social-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.7" r="1" fill="currentColor" stroke="none"></circle>
+              </svg>
+            </span>
+            <span class="social-bottom">
+              <span><span class="social-name">Instagram</span><span class="social-handle">@antonioednalvo</span></span>
+              <span class="social-arrow" aria-hidden="true">↗</span>
+            </span>
+          </a>
 
-            <a class="social-link" href="https://www.linkedin.com/in/antonioednalvo/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn, @antonioednalvo">
-              <span class="social-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V8.99h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.45v6.3ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V8.99h3.56v11.46ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z" />
-                </svg>
-              </span>
-              <span class="social-bottom">
-                <span>
-                  <span class="social-name">LinkedIn</span>
-                  <span class="social-handle">@antonioednalvo</span>
-                </span>
-                <span class="social-arrow" aria-hidden="true">↗</span>
-              </span>
-            </a>
-          </div>
+          <a class="social-link" href="https://www.linkedin.com/in/antonioednalvo/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn, @antonioednalvo">
+            <span class="social-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V8.99h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.45v6.3ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V8.99h3.56v11.46ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"></path>
+              </svg>
+            </span>
+            <span class="social-bottom">
+              <span><span class="social-name">LinkedIn</span><span class="social-handle">@antonioednalvo</span></span>
+              <span class="social-arrow" aria-hidden="true">↗</span>
+            </span>
+          </a>
 
-          <p class="social-footnote">
-            Profiles open in a new tab. Handle text is shown for identification; platform URLs may use a different profile slug.
-          </p>
+          <a class="social-link" href="https://wa.me/258834070156" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp, +258 83 407 0156">
+            <span class="social-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2Zm5.82 14.12c-.24.68-1.42 1.3-1.96 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.17-1.56-1.17-2.98 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.66.78 1.95.92.29.14.48.22.55.34.07.12.07.69-.17 1.37Z"></path>
+              </svg>
+            </span>
+            <span class="social-bottom">
+              <span><span class="social-name">WhatsApp</span><span class="social-handle">+258 83 407 0156</span></span>
+              <span class="social-arrow" aria-hidden="true">↗</span>
+            </span>
+          </a>
+        </div>
+
+        <p class="social-footnote" data-i18n="soc_note">Os perfis abrem num novo separador. O texto do handle serve para identificação.</p>
+        <div class="contact-card-cta">
+          <div><span class="eyebrow" data-contact-i18n="eyebrow">Um contacto, várias formas de ligação</span><p data-contact-i18n="intro">Guarda os meus dados, inicia uma conversa ou leva o cartão contigo.</p></div>
+          <button class="btn btn-primary" type="button" id="openContactCard"><span data-contact-i18n="button">Guardar contacto</span> <span aria-hidden="true">↗</span></button>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ============================== FOOTER ============================== -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
+  <dialog class="contact-dialog" id="contactDialog" aria-labelledby="contactDialogTitle">
+    <div class="contact-dialog-head"><span class="eyebrow" data-contact-i18n="panel_eyebrow">CARTÃO DE VISITA DIGITAL</span><button class="contact-close" type="button" id="closeContactCard" aria-label="Close">×</button></div>
+    <h2 id="contactDialogTitle" class="contact-dialog-title" data-contact-i18n="panel_intro">Escolhe como queres guardar ou partilhar os meus dados.</h2>
+    <div class="contact-business-card" id="printableContactCard">
+      <svg class="card-woodland" viewBox="0 60 360 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="236" cy="82" r="52" fill="#f5d35e"/><path d="M0 180 L44 112 86 180 128 96 174 180 220 118 266 180 312 102 360 180 V230 H0Z" fill="#536f3e"/><path d="M0 202 L40 144 76 202 120 130 165 202 215 145 260 202 310 133 360 202 V230 H0Z" fill="#8fab4c"/><g fill="#263f2b"><path d="M34 196V110h10v86Z M12 133l27-45 27 45Z M18 154l21-35 21 35Z"/><path d="M284 202V104h10v98Z M259 139l30-51 30 51Z M264 162l25-40 25 40Z"/></g><circle cx="196" cy="144" r="38" fill="#f6f0e6" stroke="#d4e69a" stroke-width="4"/><path d="M174 151 L178 125 195 137 214 125 219 151 211 167 195 174 179 166Z" fill="#ff684b"/><path d="M178 130l2-18 16 18M198 130l16-18 1 19" fill="#ff684b"/><path d="M187 151l8-6 8 6-8 9Z" fill="#20221c"/><circle cx="187" cy="143" r="2.5" fill="#20221c"/><circle cx="204" cy="143" r="2.5" fill="#20221c"/><path d="M191 162q4 4 8 0" fill="none" stroke="#20221c" stroke-width="2" stroke-linecap="round"/></g></svg>
+      <div class="contact-card-brand"><span class="contact-monogram">E.</span><span><strong>EDNALVO</strong><small>EDNALVO.COM · MAPUTO, MOÇAMBIQUE</small></span></div>
+      <div class="contact-card-name"><small class="contact-card-kicker">CONTACTO / PERSONAL PROFILE</small><strong>António Ednalvo<br>Mário Matsinhe</strong><span data-contact-i18n="card_role">English · Engineering · Systems</span></div>
+      <div class="contact-card-details"><span><b>TELEFONE / WHATSAPP</b>+258 83 407 0156</span><span><b>E-MAIL</b>ednalvo@novaeratio.com</span><span><b>WEBSITE</b>ednalvo.com</span></div>
+      <div class="contact-card-bottom"><span>EDNALVO.COM</span><span data-contact-i18n="card_tagline">Understanding into action.</span></div>
+    </div>
+    <div class="contact-actions">
+      <a class="contact-action contact-action-primary" id="downloadVCard" href="./contacto.vcf" download="Antonio-Ednalvo.vcf"><span class="contact-action-icon">↧</span><span><strong data-contact-i18n="save_phone">Adicionar aos contactos</strong><small data-contact-i18n="save_phone_desc">Descarregar ficheiro de contacto (.vcf)</small></span><span aria-hidden="true">↗</span></a>
+      <a class="contact-action" href="https://wa.me/258834070156" target="_blank" rel="noopener noreferrer"><span class="contact-action-icon">◉</span><span><strong>WhatsApp</strong><small data-contact-i18n="whatsapp_desc">Iniciar uma conversa</small></span><span aria-hidden="true">↗</span></a>
+      <a class="contact-action" href="mailto:ednalvo@novaeratio.com"><span class="contact-action-icon">✉</span><span><strong>E-mail</strong><small>ednalvo@novaeratio.com</small></span><span aria-hidden="true">↗</span></a>
+      <a class="contact-action" href="https://ednalvo.com" target="_blank" rel="noopener noreferrer"><span class="contact-action-icon">↗</span><span><strong data-contact-i18n="visit_site">Visitar o site</strong><small>ednalvo.com</small></span><span aria-hidden="true">↗</span></a>
+      <button class="contact-action" type="button" id="showContactQR"><span class="contact-action-icon">▦</span><span><strong data-contact-i18n="show_qr">Mostrar QR code</strong><small data-contact-i18n="show_qr_desc">Guardar o contacto com a câmara</small></span><span aria-hidden="true">＋</span></button>
+      <button class="contact-action" type="button" id="printContactCard"><span class="contact-action-icon">▤</span><span><strong data-contact-i18n="print_card">Imprimir cartão de visita</strong><small data-contact-i18n="print_card_desc">Preparar uma versão para impressão</small></span><span aria-hidden="true">↗</span></button>
+    </div>
+    <div class="contact-qr-wrap" id="contactQRWrap" hidden><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0nMS4wJyBlbmNvZGluZz0nVVRGLTgnPz4KPHN2ZyB3aWR0aD0iNjdtbSIgaGVpZ2h0PSI2N21tIiB2ZXJzaW9uPSIxLjEiIHZpZXdCb3g9IjAgMCA2NyA2NyIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMywzSDRWNEgzek00LDNINVY0SDR6TTUsM0g2VjRINXpNNiwzSDdWNEg2ek03LDNIOFY0SDd6TTgsM0g5VjRIOHpNOSwzSDEwVjRIOXpNMTIsM0gxM1Y0SDEyek0xNCwzSDE1VjRIMTR6TTE2LDNIMTdWNEgxNnpNMTgsM0gxOVY0SDE4ek0yMCwzSDIxVjRIMjB6TTIyLDNIMjNWNEgyMnpNMjMsM0gyNFY0SDIzek0yNSwzSDI2VjRIMjV6TTI2LDNIMjdWNEgyNnpNMjcsM0gyOFY0SDI3ek0zMSwzSDMyVjRIMzF6TTMyLDNIMzNWNEgzMnpNMzQsM0gzNVY0SDM0ek00NCwzSDQ1VjRINDR6TTQ1LDNINDZWNEg0NXpNNTAsM0g1MVY0SDUwek01MiwzSDUzVjRINTJ6TTU0LDNINTVWNEg1NHpNNTUsM0g1NlY0SDU1ek01NywzSDU4VjRINTd6TTU4LDNINTlWNEg1OHpNNTksM0g2MFY0SDU5ek02MCwzSDYxVjRINjB6TTYxLDNINjJWNEg2MXpNNjIsM0g2M1Y0SDYyek02MywzSDY0VjRINjN6TTMsNEg0VjVIM3pNOSw0SDEwVjVIOXpNMTIsNEgxM1Y1SDEyek0xNSw0SDE2VjVIMTV6TTE2LDRIMTdWNUgxNnpNMTksNEgyMFY1SDE5ek0yMCw0SDIxVjVIMjB6TTIxLDRIMjJWNUgyMXpNMjIsNEgyM1Y1SDIyek0yNSw0SDI2VjVIMjV6TTI2LDRIMjdWNUgyNnpNMjksNEgzMFY1SDI5ek0zMCw0SDMxVjVIMzB6TTMxLDRIMzJWNUgzMXpNMzYsNEgzN1Y1SDM2ek0zNyw0SDM4VjVIMzd6TTQzLDRINDRWNUg0M3pNNDYsNEg0N1Y1SDQ2ek00OSw0SDUwVjVINDl6TTUwLDRINTFWNUg1MHpNNTIsNEg1M1Y1SDUyek01NCw0SDU1VjVINTR6TTU1LDRINTZWNUg1NXpNNTcsNEg1OFY1SDU3ek02Myw0SDY0VjVINjN6TTMsNUg0VjZIM3pNNSw1SDZWNkg1ek02LDVIN1Y2SDZ6TTcsNUg4VjZIN3pNOSw1SDEwVjZIOXpNMTEsNUgxMlY2SDExek0xNCw1SDE1VjZIMTR6TTE2LDVIMTdWNkgxNnpNMTcsNUgxOFY2SDE3ek0xOCw1SDE5VjZIMTh6TTIwLDVIMjFWNkgyMHpNMjEsNUgyMlY2SDIxek0yNCw1SDI1VjZIMjR6TTI1LDVIMjZWNkgyNXpNMjYsNUgyN1Y2SDI2ek0yNyw1SDI4VjZIMjd6TTI4LDVIMjlWNkgyOHpNMzEsNUgzMlY2SDMxek0zMiw1SDMzVjZIMzJ6TTMzLDVIMzRWNkgzM3pNMzQsNUgzNVY2SDM0ek0zNyw1SDM4VjZIMzd6TTM4LDVIMzlWNkgzOHpNNDAsNUg0MVY2SDQwek00MSw1SDQyVjZINDF6TTQzLDVINDRWNkg0M3pNNDQsNUg0NVY2SDQ0ek00Nyw1SDQ4VjZINDd6TTQ5LDVINTBWNkg0OXpNNTAsNUg1MVY2SDUwek01MSw1SDUyVjZINTF6TTUzLDVINTRWNkg1M3pNNTQsNUg1NVY2SDU0ek01NSw1SDU2VjZINTV6TTU3LDVINThWNkg1N3pNNTksNUg2MFY2SDU5ek02MCw1SDYxVjZINjB6TTYxLDVINjJWNkg2MXpNNjMsNUg2NFY2SDYzek0zLDZINFY3SDN6TTUsNkg2VjdINXpNNiw2SDdWN0g2ek03LDZIOFY3SDd6TTksNkgxMFY3SDl6TTExLDZIMTJWN0gxMXpNMTIsNkgxM1Y3SDEyek0xNCw2SDE1VjdIMTR6TTE4LDZIMTlWN0gxOHpNMjIsNkgyM1Y3SDIyek0yMyw2SDI0VjdIMjN6TTI3LDZIMjhWN0gyN3pNMjgsNkgyOVY3SDI4ek0zMCw2SDMxVjdIMzB6TTMxLDZIMzJWN0gzMXpNMzIsNkgzM1Y3SDMyek0zNiw2SDM3VjdIMzZ6TTM3LDZIMzhWN0gzN3pNMzksNkg0MFY3SDM5ek00MSw2SDQyVjdINDF6TTQyLDZINDNWN0g0MnpNNDgsNkg0OVY3SDQ4ek00OSw2SDUwVjdINDl6TTUwLDZINTFWN0g1MHpNNTEsNkg1MlY3SDUxek01Miw2SDUzVjdINTJ6TTUzLDZINTRWN0g1M3pNNTUsNkg1NlY3SDU1ek01Nyw2SDU4VjdINTd6TTU5LDZINjBWN0g1OXpNNjAsNkg2MVY3SDYwek02MSw2SDYyVjdINjF6TTYzLDZINjRWN0g2M3pNMyw3SDRWOEgzek01LDdINlY4SDV6TTYsN0g3VjhINnpNNyw3SDhWOEg3ek05LDdIMTBWOEg5ek0xMSw3SDEyVjhIMTF6TTE1LDdIMTZWOEgxNXpNMTYsN0gxN1Y4SDE2ek0xNyw3SDE4VjhIMTd6TTE4LDdIMTlWOEgxOHpNMjYsN0gyN1Y4SDI2ek0yNyw3SDI4VjhIMjd6TTI5LDdIMzBWOEgyOXpNMzEsN0gzMlY4SDMxek0zMiw3SDMzVjhIMzJ6TTMzLDdIMzRWOEgzM3pNMzQsN0gzNVY4SDM0ek0zNSw3SDM2VjhIMzV6TTM3LDdIMzhWOEgzN3pNMzgsN0gzOVY4SDM4ek0zOSw3SDQwVjhIMzl6TTQwLDdINDFWOEg0MHpNNDEsN0g0MlY4SDQxek00Myw3SDQ0VjhINDN6TTQ0LDdINDVWOEg0NHpNNDcsN0g0OFY4SDQ3ek00OSw3SDUwVjhINDl6TTUxLDdINTJWOEg1MXpNNTMsN0g1NFY4SDUzek01NCw3SDU1VjhINTR6TTU3LDdINThWOEg1N3pNNTksN0g2MFY4SDU5ek02MCw3SDYxVjhINjB6TTYxLDdINjJWOEg2MXpNNjMsN0g2NFY4SDYzek0zLDhINFY5SDN6TTksOEgxMFY5SDl6TTExLDhIMTJWOUgxMXpNMTIsOEgxM1Y5SDEyek0xNCw4SDE1VjlIMTR6TTE1LDhIMTZWOUgxNXpNMTgsOEgxOVY5SDE4ek0xOSw4SDIwVjlIMTl6TTIwLDhIMjFWOUgyMHpNMjMsOEgyNFY5SDIzek0yNSw4SDI2VjlIMjV6TTI2LDhIMjdWOUgyNnpNMjcsOEgyOFY5SDI3ek0zMCw4SDMxVjlIMzB6TTMxLDhIMzJWOUgzMXpNMzUsOEgzNlY5SDM1ek0zNiw4SDM3VjlIMzZ6TTM4LDhIMzlWOUgzOHpNMzksOEg0MFY5SDM5ek00Miw4SDQzVjlINDJ6TTQ1LDhINDZWOUg0NXpNNDcsOEg0OFY5SDQ3ek00OCw4SDQ5VjlINDh6TTUwLDhINTFWOUg1MHpNNTMsOEg1NFY5SDUzek01Nyw4SDU4VjlINTd6TTYzLDhINjRWOUg2M3pNMyw5SDRWMTBIM3pNNCw5SDVWMTBINHpNNSw5SDZWMTBINXpNNiw5SDdWMTBINnpNNyw5SDhWMTBIN3pNOCw5SDlWMTBIOHpNOSw5SDEwVjEwSDl6TTExLDlIMTJWMTBIMTF6TTEzLDlIMTRWMTBIMTN6TTE1LDlIMTZWMTBIMTV6TTE3LDlIMThWMTBIMTd6TTE5LDlIMjBWMTBIMTl6TTIxLDlIMjJWMTBIMjF6TTIzLDlIMjRWMTBIMjN6TTI1LDlIMjZWMTBIMjV6TTI3LDlIMjhWMTBIMjd6TTI5LDlIMzBWMTBIMjl6TTMxLDlIMzJWMTBIMzF6TTMzLDlIMzRWMTBIMzN6TTM1LDlIMzZWMTBIMzV6TTM3LDlIMzhWMTBIMzd6TTM5LDlINDBWMTBIMzl6TTQxLDlINDJWMTBINDF6TTQzLDlINDRWMTBINDN6TTQ1LDlINDZWMTBINDV6TTQ3LDlINDhWMTBINDd6TTQ5LDlINTBWMTBINDl6TTUxLDlINTJWMTBINTF6TTUzLDlINTRWMTBINTN6TTU1LDlINTZWMTBINTV6TTU3LDlINThWMTBINTd6TTU4LDlINTlWMTBINTh6TTU5LDlINjBWMTBINTl6TTYwLDlINjFWMTBINjB6TTYxLDlINjJWMTBINjF6TTYyLDlINjNWMTBINjJ6TTYzLDlINjRWMTBINjN6TTExLDEwSDEyVjExSDExek0xMiwxMEgxM1YxMUgxMnpNMTQsMTBIMTVWMTFIMTR6TTI1LDEwSDI2VjExSDI1ek0yOCwxMEgyOVYxMUgyOHpNMzAsMTBIMzFWMTFIMzB6TTMxLDEwSDMyVjExSDMxek0zNSwxMEgzNlYxMUgzNXpNMzcsMTBIMzhWMTFIMzd6TTQxLDEwSDQyVjExSDQxek00MiwxMEg0M1YxMUg0MnpNNDUsMTBINDZWMTFINDV6TTQ4LDEwSDQ5VjExSDQ4ek01MSwxMEg1MlYxMUg1MXpNNTQsMTBINTVWMTFINTR6TTMsMTFINFYxMkgzek01LDExSDZWMTJINXpNNiwxMUg3VjEySDZ6TTcsMTFIOFYxMkg3ek04LDExSDlWMTJIOHpNOSwxMUgxMFYxMkg5ek0xMiwxMUgxM1YxMkgxMnpNMTcsMTFIMThWMTJIMTd6TTIwLDExSDIxVjEySDIwek0yMSwxMUgyMlYxMkgyMXpNMjMsMTFIMjRWMTJIMjN6TTI0LDExSDI1VjEySDI0ek0yNywxMUgyOFYxMkgyN3pNMjgsMTFIMjlWMTJIMjh6TTMwLDExSDMxVjEySDMwek0zMSwxMUgzMlYxMkgzMXpNMzIsMTFIMzNWMTJIMzJ6TTMzLDExSDM0VjEySDMzek0zNCwxMUgzNVYxMkgzNHpNMzUsMTFIMzZWMTJIMzV6TTM2LDExSDM3VjEySDM2ek0zNywxMUgzOFYxMkgzN3pNMzgsMTFIMzlWMTJIMzh6TTM5LDExSDQwVjEySDM5ek00MSwxMUg0MlYxMkg0MXpNNDQsMTFINDVWMTJINDR6TTQ2LDExSDQ3VjEySDQ2ek00NywxMUg0OFYxMkg0N3pNNDgsMTFINDlWMTJINDh6TTQ5LDExSDUwVjEySDQ5ek01MCwxMUg1MVYxMkg1MHpNNTEsMTFINTJWMTJINTF6TTUzLDExSDU0VjEySDUzek01NCwxMUg1NVYxMkg1NHpNNTUsMTFINTZWMTJINTV6TTU3LDExSDU4VjEySDU3ek01OCwxMUg1OVYxMkg1OHpNNTksMTFINjBWMTJINTl6TTYwLDExSDYxVjEySDYwek02MSwxMUg2MlYxMkg2MXpNMywxMkg0VjEzSDN6TTUsMTJINlYxM0g1ek03LDEySDhWMTNIN3pNMTIsMTJIMTNWMTNIMTJ6TTE0LDEySDE1VjEzSDE0ek0xNiwxMkgxN1YxM0gxNnpNMTgsMTJIMTlWMTNIMTh6TTIwLDEySDIxVjEzSDIwek0yMSwxMkgyMlYxM0gyMXpNMjQsMTJIMjVWMTNIMjR6TTI3LDEySDI4VjEzSDI3ek0yOCwxMkgyOVYxM0gyOHpNMjksMTJIMzBWMTNIMjl6TTMzLDEySDM0VjEzSDMzek0zNCwxMkgzNVYxM0gzNHpNMzUsMTJIMzZWMTNIMzV6TTQwLDEySDQxVjEzSDQwek00MiwxMkg0M1YxM0g0MnpNNDUsMTJINDZWMTNINDV6TTUyLDEySDUzVjEzSDUyek01NiwxMkg1N1YxM0g1NnpNNTgsMTJINTlWMTNINTh6TTYzLDEySDY0VjEzSDYzek0zLDEzSDRWMTRIM3pNNCwxM0g1VjE0SDR6TTUsMTNINlYxNEg1ek05LDEzSDEwVjE0SDl6TTEyLDEzSDEzVjE0SDEyek0xNCwxM0gxNVYxNEgxNHpNMTUsMTNIMTZWMTRIMTV6TTE3LDEzSDE4VjE0SDE3ek0xOCwxM0gxOVYxNEgxOHpNMjEsMTNIMjJWMTRIMjF6TTI1LDEzSDI2VjE0SDI1ek0yOSwxM0gzMFYxNEgyOXpNMzYsMTNIMzdWMTRIMzZ6TTM3LDEzSDM4VjE0SDM3ek0zOCwxM0gzOVYxNEgzOHpNMzksMTNINDBWMTRIMzl6TTQyLDEzSDQzVjE0SDQyek00NiwxM0g0N1YxNEg0NnpNNTcsMTNINThWMTRINTd6TTU4LDEzSDU5VjE0SDU4ek01OSwxM0g2MFYxNEg1OXpNNjMsMTNINjRWMTRINjN6TTQsMTRINVYxNUg0ek01LDE0SDZWMTVINXpNNiwxNEg3VjE1SDZ6TTcsMTRIOFYxNUg3ek04LDE0SDlWMTVIOHpNMTAsMTRIMTFWMTVIMTB6TTExLDE0SDEyVjE1SDExek0xMywxNEgxNFYxNUgxM3pNMTQsMTRIMTVWMTVIMTR6TTE3LDE0SDE4VjE1SDE3ek0xOCwxNEgxOVYxNUgxOHpNMjAsMTRIMjFWMTVIMjB6TTIzLDE0SDI0VjE1SDIzek0yNCwxNEgyNVYxNUgyNHpNMjUsMTRIMjZWMTVIMjV6TTI2LDE0SDI3VjE1SDI2ek0yNywxNEgyOFYxNUgyN3pNMjgsMTRIMjlWMTVIMjh6TTMyLDE0SDMzVjE1SDMyek0zMywxNEgzNFYxNUgzM3pNMzQsMTRIMzVWMTVIMzR6TTM1LDE0SDM2VjE1SDM1ek0zNywxNEgzOFYxNUgzN3pNNDAsMTRINDFWMTVINDB6TTQzLDE0SDQ0VjE1SDQzek00NSwxNEg0NlYxNUg0NXpNNDYsMTRINDdWMTVINDZ6TTQ3LDE0SDQ4VjE1SDQ3ek01MCwxNEg1MVYxNUg1MHpNNTEsMTRINTJWMTVINTF6TTUyLDE0SDUzVjE1SDUyek01MywxNEg1NFYxNUg1M3pNNTQsMTRINTVWMTVINTR6TTU4LDE0SDU5VjE1SDU4ek01OSwxNEg2MFYxNUg1OXpNNjIsMTRINjNWMTVINjJ6TTYzLDE0SDY0VjE1SDYzek00LDE1SDVWMTZINHpNNSwxNUg2VjE2SDV6TTYsMTVIN1YxNkg2ek03LDE1SDhWMTZIN3pNOSwxNUgxMFYxNkg5ek0xNCwxNUgxNVYxNkgxNHpNMTYsMTVIMTdWMTZIMTZ6TTE4LDE1SDE5VjE2SDE4ek0yMCwxNUgyMVYxNkgyMHpNMjEsMTVIMjJWMTZIMjF6TTIyLDE1SDIzVjE2SDIyek0yMywxNUgyNFYxNkgyM3pNMjgsMTVIMjlWMTZIMjh6TTMwLDE1SDMxVjE2SDMwek0zNywxNUgzOFYxNkgzN3pNMzgsMTVIMzlWMTZIMzh6TTM5LDE1SDQwVjE2SDM5ek00MCwxNUg0MVYxNkg0MHpNNDIsMTVINDNWMTZINDJ6TTQ0LDE1SDQ1VjE2SDQ0ek00OCwxNUg0OVYxNkg0OHpNNDksMTVINTBWMTZINDl6TTUwLDE1SDUxVjE2SDUwek01MSwxNUg1MlYxNkg1MXpNNTIsMTVINTNWMTZINTJ6TTUzLDE1SDU0VjE2SDUzek01NSwxNUg1NlYxNkg1NXpNNTYsMTVINTdWMTZINTZ6TTYyLDE1SDYzVjE2SDYyek0zLDE2SDRWMTdIM3pNNCwxNkg1VjE3SDR6TTUsMTZINlYxN0g1ek02LDE2SDdWMTdINnpNMTAsMTZIMTFWMTdIMTB6TTExLDE2SDEyVjE3SDExek0xMiwxNkgxM1YxN0gxMnpNMTYsMTZIMTdWMTdIMTZ6TTE3LDE2SDE4VjE3SDE3ek0yMSwxNkgyMlYxN0gyMXpNMjIsMTZIMjNWMTdIMjJ6TTI1LDE2SDI2VjE3SDI1ek0yOCwxNkgyOVYxN0gyOHpNMzMsMTZIMzRWMTdIMzN6TTM2LDE2SDM3VjE3SDM2ek0zOCwxNkgzOVYxN0gzOHpNMzksMTZINDBWMTdIMzl6TTQwLDE2SDQxVjE3SDQwek00MiwxNkg0M1YxN0g0MnpNNDMsMTZINDRWMTdINDN6TTQ3LDE2SDQ4VjE3SDQ3ek01MCwxNkg1MVYxN0g1MHpNNTEsMTZINTJWMTdINTF6TTU0LDE2SDU1VjE3SDU0ek01NiwxNkg1N1YxN0g1NnpNNTcsMTZINThWMTdINTd6TTU5LDE2SDYwVjE3SDU5ek02MSwxNkg2MlYxN0g2MXpNNywxN0g4VjE4SDd6TTksMTdIMTBWMThIOXpNMTYsMTdIMTdWMThIMTZ6TTIwLDE3SDIxVjE4SDIwek0yMSwxN0gyMlYxOEgyMXpNMjIsMTdIMjNWMThIMjJ6TTI1LDE3SDI2VjE4SDI1ek0yNywxN0gyOFYxOEgyN3pNMjgsMTdIMjlWMThIMjh6TTI5LDE3SDMwVjE4SDI5ek0zMCwxN0gzMVYxOEgzMHpNMzEsMTdIMzJWMThIMzF6TTMyLDE3SDMzVjE4SDMyek0zMywxN0gzNFYxOEgzM3pNMzQsMTdIMzVWMThIMzR6TTM2LDE3SDM3VjE4SDM2ek0zNywxN0gzOFYxOEgzN3pNNDEsMTdINDJWMThINDF6TTQzLDE3SDQ0VjE4SDQzek00NCwxN0g0NVYxOEg0NHpNNDcsMTdINDhWMThINDd6TTQ4LDE3SDQ5VjE4SDQ4ek01MCwxN0g1MVYxOEg1MHpNNTEsMTdINTJWMThINTF6TTUyLDE3SDUzVjE4SDUyek01MywxN0g1NFYxOEg1M3pNNTYsMTdINTdWMThINTZ6TTU3LDE3SDU4VjE4SDU3ek01OCwxN0g1OVYxOEg1OHpNNTksMTdINjBWMThINTl6TTYxLDE3SDYyVjE4SDYxek02MiwxN0g2M1YxOEg2MnpNNjMsMTdINjRWMThINjN6TTMsMThINFYxOUgzek03LDE4SDhWMTlIN3pNOCwxOEg5VjE5SDh6TTEwLDE4SDExVjE5SDEwek0xMywxOEgxNFYxOUgxM3pNMjEsMThIMjJWMTlIMjF6TTIyLDE4SDIzVjE5SDIyek0yNCwxOEgyNVYxOUgyNHpNMjUsMThIMjZWMTlIMjV6TTI5LDE4SDMwVjE5SDI5ek0zMiwxOEgzM1YxOUgzMnpNMzMsMThIMzRWMTlIMzN6TTM0LDE4SDM1VjE5SDM0ek0zOCwxOEgzOVYxOUgzOHpNMzksMThINDBWMTlIMzl6TTQwLDE4SDQxVjE5SDQwek00NiwxOEg0N1YxOUg0NnpNNTAsMThINTFWMTlINTB6TTUxLDE4SDUyVjE5SDUxek01MiwxOEg1M1YxOUg1MnpNNTMsMThINTRWMTlINTN6TTYyLDE4SDYzVjE5SDYyek02MywxOEg2NFYxOUg2M3pNMywxOUg0VjIwSDN6TTUsMTlINlYyMEg1ek02LDE5SDdWMjBINnpNOCwxOUg5VjIwSDh6TTksMTlIMTBWMjBIOXpNMTEsMTlIMTJWMjBIMTF6TTEyLDE5SDEzVjIwSDEyek0xNSwxOUgxNlYyMEgxNXpNMTgsMTlIMTlWMjBIMTh6TTIxLDE5SDIyVjIwSDIxek0yMiwxOUgyM1YyMEgyMnpNMjcsMTlIMjhWMjBIMjd6TTI4LDE5SDI5VjIwSDI4ek0zMywxOUgzNFYyMEgzM3pNMzQsMTlIMzVWMjBIMzR6TTM1LDE5SDM2VjIwSDM1ek0zNiwxOUgzN1YyMEgzNnpNMzcsMTlIMzhWMjBIMzd6TTM5LDE5SDQwVjIwSDM5ek00MiwxOUg0M1YyMEg0MnpNNDQsMTlINDVWMjBINDR6TTQ4LDE5SDQ5VjIwSDQ4ek00OSwxOUg1MFYyMEg0OXpNNTEsMTlINTJWMjBINTF6TTUyLDE5SDUzVjIwSDUyek01NCwxOUg1NVYyMEg1NHpNNTUsMTlINTZWMjBINTV6TTU4LDE5SDU5VjIwSDU4ek02MCwxOUg2MVYyMEg2MHpNNjEsMTlINjJWMjBINjF6TTYzLDE5SDY0VjIwSDYzek0zLDIwSDRWMjFIM3pNNCwyMEg1VjIxSDR6TTUsMjBINlYyMUg1ek0xMCwyMEgxMVYyMUgxMHpNMTEsMjBIMTJWMjFIMTF6TTIwLDIwSDIxVjIxSDIwek0yMywyMEgyNFYyMUgyM3pNMjQsMjBIMjVWMjFIMjR6TTI1LDIwSDI2VjIxSDI1ek0yNiwyMEgyN1YyMUgyNnpNMjcsMjBIMjhWMjFIMjd6TTI5LDIwSDMwVjIxSDI5ek0zMSwyMEgzMlYyMUgzMXpNMzQsMjBIMzVWMjFIMzR6TTM1LDIwSDM2VjIxSDM1ek0zNiwyMEgzN1YyMUgzNnpNMzgsMjBIMzlWMjFIMzh6TTM5LDIwSDQwVjIxSDM5ek00NSwyMEg0NlYyMUg0NXpNNDYsMjBINDdWMjFINDZ6TTUwLDIwSDUxVjIxSDUwek01MSwyMEg1MlYyMUg1MXpNNTIsMjBINTNWMjFINTJ6TTU2LDIwSDU3VjIxSDU2ek01NywyMEg1OFYyMUg1N3pNNTgsMjBINTlWMjFINTh6TTYwLDIwSDYxVjIxSDYwek02MywyMEg2NFYyMUg2M3pNNSwyMUg2VjIySDV6TTYsMjFIN1YyMkg2ek04LDIxSDlWMjJIOHpNOSwyMUgxMFYyMkg5ek0xMCwyMUgxMVYyMkgxMHpNMTIsMjFIMTNWMjJIMTJ6TTEzLDIxSDE0VjIySDEzek0xNSwyMUgxNlYyMkgxNXpNMTYsMjFIMTdWMjJIMTZ6TTE4LDIxSDE5VjIySDE4ek0yMCwyMUgyMVYyMkgyMHpNMjEsMjFIMjJWMjJIMjF6TTIyLDIxSDIzVjIySDIyek0zMCwyMUgzMVYyMkgzMHpNMzEsMjFIMzJWMjJIMzF6TTM0LDIxSDM1VjIySDM0ek0zNiwyMUgzN1YyMkgzNnpNMzksMjFINDBWMjJIMzl6TTQwLDIxSDQxVjIySDQwek00MSwyMUg0MlYyMkg0MXpNNDIsMjFINDNWMjJINDJ6TTQ0LDIxSDQ1VjIySDQ0ek00OCwyMUg0OVYyMkg0OHpNNTEsMjFINTJWMjJINTF6TTU4LDIxSDU5VjIySDU4ek02MCwyMUg2MVYyMkg2MHpNNjEsMjFINjJWMjJINjF6TTYyLDIxSDYzVjIySDYyek02MywyMUg2NFYyMkg2M3pNNiwyMkg3VjIzSDZ6TTE0LDIySDE1VjIzSDE0ek0xOCwyMkgxOVYyM0gxOHpNMjAsMjJIMjFWMjNIMjB6TTIyLDIySDIzVjIzSDIyek0yMywyMkgyNFYyM0gyM3pNMjYsMjJIMjdWMjNIMjZ6TTI3LDIySDI4VjIzSDI3ek0yOCwyMkgyOVYyM0gyOHpNMzMsMjJIMzRWMjNIMzN6TTM0LDIySDM1VjIzSDM0ek0zNiwyMkgzN1YyM0gzNnpNMzcsMjJIMzhWMjNIMzd6TTM4LDIySDM5VjIzSDM4ek00MCwyMkg0MVYyM0g0MHpNNDEsMjJINDJWMjNINDF6TTQyLDIySDQzVjIzSDQyek00MywyMkg0NFYyM0g0M3pNNDYsMjJINDdWMjNINDZ6TTQ3LDIySDQ4VjIzSDQ3ek01MiwyMkg1M1YyM0g1MnpNNTMsMjJINTRWMjNINTN6TTU0LDIySDU1VjIzSDU0ek01NSwyMkg1NlYyM0g1NXpNNTYsMjJINTdWMjNINTZ6TTU4LDIySDU5VjIzSDU4ek01OSwyMkg2MFYyM0g1OXpNNjIsMjJINjNWMjNINjJ6TTMsMjNINFYyNEgzek00LDIzSDVWMjRINHpNNiwyM0g3VjI0SDZ6TTksMjNIMTBWMjRIOXpNMTAsMjNIMTFWMjRIMTB6TTEzLDIzSDE0VjI0SDEzek0xNCwyM0gxNVYyNEgxNHpNMTYsMjNIMTdWMjRIMTZ6TTE3LDIzSDE4VjI0SDE3ek0xOCwyM0gxOVYyNEgxOHpNMjMsMjNIMjRWMjRIMjN6TTI1LDIzSDI2VjI0SDI1ek0yNiwyM0gyN1YyNEgyNnpNMjcsMjNIMjhWMjRIMjd6TTMwLDIzSDMxVjI0SDMwek0zMSwyM0gzMlYyNEgzMXpNMzYsMjNIMzdWMjRIMzZ6TTM5LDIzSDQwVjI0SDM5ek00MCwyM0g0MVYyNEg0MHpNNDQsMjNINDVWMjRINDR6TTQ1LDIzSDQ2VjI0SDQ1ek00NiwyM0g0N1YyNEg0NnpNNDgsMjNINDlWMjRINDh6TTQ5LDIzSDUwVjI0SDQ5ek01MCwyM0g1MVYyNEg1MHpNNTEsMjNINTJWMjRINTF6TTYwLDIzSDYxVjI0SDYwek02MiwyM0g2M1YyNEg2MnpNNjMsMjNINjRWMjRINjN6TTYsMjRIN1YyNUg2ek04LDI0SDlWMjVIOHpNMTEsMjRIMTJWMjVIMTF6TTE0LDI0SDE1VjI1SDE0ek0xNSwyNEgxNlYyNUgxNXpNMTcsMjRIMThWMjVIMTd6TTE4LDI0SDE5VjI1SDE4ek0xOSwyNEgyMFYyNUgxOXpNMjAsMjRIMjFWMjVIMjB6TTIzLDI0SDI0VjI1SDIzek0yNCwyNEgyNVYyNUgyNHpNMjUsMjRIMjZWMjVIMjV6TTI2LDI0SDI3VjI1SDI2ek0yNywyNEgyOFYyNUgyN3pNMjgsMjRIMjlWMjVIMjh6TTMxLDI0SDMyVjI1SDMxek0zMiwyNEgzM1YyNUgzMnpNMzUsMjRIMzZWMjVIMzV6TTM5LDI0SDQwVjI1SDM5ek00MywyNEg0NFYyNUg0M3pNNDQsMjRINDVWMjVINDR6TTQ1LDI0SDQ2VjI1SDQ1ek00NiwyNEg0N1YyNUg0NnpNNTIsMjRINTNWMjVINTJ6TTU2LDI0SDU3VjI1SDU2ek01NywyNEg1OFYyNUg1N3pNNjEsMjRINjJWMjVINjF6TTMsMjVINFYyNkgzek00LDI1SDVWMjZINHpNOCwyNUg5VjI2SDh6TTksMjVIMTBWMjZIOXpNMTEsMjVIMTJWMjZIMTF6TTE0LDI1SDE1VjI2SDE0ek0xOSwyNUgyMFYyNkgxOXpNMjEsMjVIMjJWMjZIMjF6TTIzLDI1SDI0VjI2SDIzek0yOCwyNUgyOVYyNkgyOHpNMjksMjVIMzBWMjZIMjl6TTM0LDI1SDM1VjI2SDM0ek0zNywyNUgzOFYyNkgzN3pNMzgsMjVIMzlWMjZIMzh6TTQzLDI1SDQ0VjI2SDQzek00OCwyNUg0OVYyNkg0OHpNNDksMjVINTBWMjZINDl6TTUwLDI1SDUxVjI2SDUwek01MiwyNUg1M1YyNkg1MnpNNTMsMjVINTRWMjZINTN6TTU3LDI1SDU4VjI2SDU3ek01OCwyNUg1OVYyNkg1OHpNNjAsMjVINjFWMjZINjB6TTYyLDI1SDYzVjI2SDYyek02MywyNUg2NFYyNkg2M3pNMywyNkg0VjI3SDN6TTQsMjZINVYyN0g0ek02LDI2SDdWMjdINnpNMTAsMjZIMTFWMjdIMTB6TTExLDI2SDEyVjI3SDExek0xNSwyNkgxNlYyN0gxNXpNMTksMjZIMjBWMjdIMTl6TTIwLDI2SDIxVjI3SDIwek0yMSwyNkgyMlYyN0gyMXpNMjMsMjZIMjRWMjdIMjN6TTI0LDI2SDI1VjI3SDI0ek0yOCwyNkgyOVYyN0gyOHpNMjksMjZIMzBWMjdIMjl6TTMwLDI2SDMxVjI3SDMwek0zMiwyNkgzM1YyN0gzMnpNMzQsMjZIMzVWMjdIMzR6TTM2LDI2SDM3VjI3SDM2ek0zOCwyNkgzOVYyN0gzOHpNNDMsMjZINDRWMjdINDN6TTQ1LDI2SDQ2VjI3SDQ1ek00NiwyNkg0N1YyN0g0NnpNNDcsMjZINDhWMjdINDd6TTQ4LDI2SDQ5VjI3SDQ4ek01NCwyNkg1NVYyN0g1NHpNNTgsMjZINTlWMjdINTh6TTU5LDI2SDYwVjI3SDU5ek02MiwyNkg2M1YyN0g2MnpNMywyN0g0VjI4SDN6TTUsMjdINlYyOEg1ek02LDI3SDdWMjhINnpNNywyN0g4VjI4SDd6TTgsMjdIOVYyOEg4ek05LDI3SDEwVjI4SDl6TTEwLDI3SDExVjI4SDEwek0xMiwyN0gxM1YyOEgxMnpNMTQsMjdIMTVWMjhIMTR6TTE1LDI3SDE2VjI4SDE1ek0xNiwyN0gxN1YyOEgxNnpNMTcsMjdIMThWMjhIMTd6TTE5LDI3SDIwVjI4SDE5ek0yMiwyN0gyM1YyOEgyMnpNMjMsMjdIMjRWMjhIMjN6TTI1LDI3SDI2VjI4SDI1ek0yNiwyN0gyN1YyOEgyNnpNMjcsMjdIMjhWMjhIMjd6TTMzLDI3SDM0VjI4SDMzek0zOSwyN0g0MFYyOEgzOXpNNDAsMjdINDFWMjhINDB6TTQyLDI3SDQzVjI4SDQyek00NCwyN0g0NVYyOEg0NHpNNDUsMjdINDZWMjhINDV6TTUxLDI3SDUyVjI4SDUxek01MiwyN0g1M1YyOEg1MnpNNTQsMjdINTVWMjhINTR6TTYxLDI3SDYyVjI4SDYxek02MywyN0g2NFYyOEg2M3pNMywyOEg0VjI5SDN6TTYsMjhIN1YyOUg2ek03LDI4SDhWMjlIN3pNOCwyOEg5VjI5SDh6TTEwLDI4SDExVjI5SDEwek0xNywyOEgxOFYyOUgxN3pNMTksMjhIMjBWMjlIMTl6TTIyLDI4SDIzVjI5SDIyek0yMywyOEgyNFYyOUgyM3pNMjUsMjhIMjZWMjlIMjV6TTI3LDI4SDI4VjI5SDI3ek0yOSwyOEgzMFYyOUgyOXpNMzAsMjhIMzFWMjlIMzB6TTMyLDI4SDMzVjI5SDMyek0zMywyOEgzNFYyOUgzM3pNMzYsMjhIMzdWMjlIMzZ6TTM4LDI4SDM5VjI5SDM4ek0zOSwyOEg0MFYyOUgzOXpNNDIsMjhINDNWMjlINDJ6TTQ1LDI4SDQ2VjI5SDQ1ek00NiwyOEg0N1YyOUg0NnpNNDgsMjhINDlWMjlINDh6TTUxLDI4SDUyVjI5SDUxek01MiwyOEg1M1YyOUg1MnpNNTYsMjhINTdWMjlINTZ6TTU3LDI4SDU4VjI5SDU3ek02MCwyOEg2MVYyOUg2MHpNNjEsMjhINjJWMjlINjF6TTYzLDI4SDY0VjI5SDYzek0zLDI5SDRWMzBIM3pNNywyOUg4VjMwSDd6TTgsMjlIOVYzMEg4ek05LDI5SDEwVjMwSDl6TTEwLDI5SDExVjMwSDEwek0xMSwyOUgxMlYzMEgxMXpNMTIsMjlIMTNWMzBIMTJ6TTE0LDI5SDE1VjMwSDE0ek0xNiwyOUgxN1YzMEgxNnpNMTgsMjlIMTlWMzBIMTh6TTE5LDI5SDIwVjMwSDE5ek0yMCwyOUgyMVYzMEgyMHpNMjEsMjlIMjJWMzBIMjF6TTIzLDI5SDI0VjMwSDIzek0yNiwyOUgyN1YzMEgyNnpNMjcsMjlIMjhWMzBIMjd6TTI4LDI5SDI5VjMwSDI4ek0zMCwyOUgzMVYzMEgzMHpNMzEsMjlIMzJWMzBIMzF6TTMzLDI5SDM0VjMwSDMzek0zNCwyOUgzNVYzMEgzNHpNMzUsMjlIMzZWMzBIMzV6TTM5LDI5SDQwVjMwSDM5ek00MCwyOUg0MVYzMEg0MHpNNDIsMjlINDNWMzBINDJ6TTQzLDI5SDQ0VjMwSDQzek00NCwyOUg0NVYzMEg0NHpNNDUsMjlINDZWMzBINDV6TTQ2LDI5SDQ3VjMwSDQ2ek01MCwyOUg1MVYzMEg1MHpNNTIsMjlINTNWMzBINTJ6TTU0LDI5SDU1VjMwSDU0ek01NSwyOUg1NlYzMEg1NXpNNTYsMjlINTdWMzBINTZ6TTU3LDI5SDU4VjMwSDU3ek01OCwyOUg1OVYzMEg1OHpNNTksMjlINjBWMzBINTl6TTYwLDI5SDYxVjMwSDYwek02MSwyOUg2MlYzMEg2MXpNNjIsMjlINjNWMzBINjJ6TTYzLDI5SDY0VjMwSDYzek00LDMwSDVWMzFINHpNNywzMEg4VjMxSDd6TTgsMzBIOVYzMUg4ek0xMSwzMEgxMlYzMUgxMXpNMTIsMzBIMTNWMzFIMTJ6TTE2LDMwSDE3VjMxSDE2ek0xNywzMEgxOFYzMUgxN3pNMTgsMzBIMTlWMzFIMTh6TTE5LDMwSDIwVjMxSDE5ek0yMSwzMEgyMlYzMUgyMXpNMjQsMzBIMjVWMzFIMjR6TTI3LDMwSDI4VjMxSDI3ek0zMiwzMEgzM1YzMUgzMnpNMzUsMzBIMzZWMzFIMzV6TTM2LDMwSDM3VjMxSDM2ek0zNywzMEgzOFYzMUgzN3pNMzgsMzBIMzlWMzFIMzh6TTQwLDMwSDQxVjMxSDQwek00MSwzMEg0MlYzMUg0MXpNNDIsMzBINDNWMzFINDJ6TTQzLDMwSDQ0VjMxSDQzek00NCwzMEg0NVYzMUg0NHpNNDYsMzBINDdWMzFINDZ6TTQ3LDMwSDQ4VjMxSDQ3ek00OCwzMEg0OVYzMUg0OHpNNTEsMzBINTJWMzFINTF6TTUyLDMwSDUzVjMxSDUyek01NywzMEg1OFYzMUg1N3pNNjMsMzBINjRWMzFINjN6TTcsMzFIOFYzMkg3ek04LDMxSDlWMzJIOHpNOSwzMUgxMFYzMkg5ek0xMCwzMUgxMVYzMkgxMHpNMTEsMzFIMTJWMzJIMTF6TTEzLDMxSDE0VjMySDEzek0xNSwzMUgxNlYzMkgxNXpNMTYsMzFIMTdWMzJIMTZ6TTE4LDMxSDE5VjMySDE4ek0yMiwzMUgyM1YzMkgyMnpNMjMsMzFIMjRWMzJIMjN6TTI0LDMxSDI1VjMySDI0ek0yOCwzMUgyOVYzMkgyOHpNMzEsMzFIMzJWMzJIMzF6TTMyLDMxSDMzVjMySDMyek0zMywzMUgzNFYzMkgzM3pNMzQsMzFIMzVWMzJIMzR6TTM1LDMxSDM2VjMySDM1ek0zNiwzMUgzN1YzMkgzNnpNMzgsMzFIMzlWMzJIMzh6TTM5LDMxSDQwVjMySDM5ek00MCwzMUg0MVYzMkg0MHpNNDIsMzFINDNWMzJINDJ6TTQ2LDMxSDQ3VjMySDQ2ek00OSwzMUg1MFYzMkg0OXpNNTEsMzFINTJWMzJINTF6TTU0LDMxSDU1VjMySDU0ek01NSwzMUg1NlYzMkg1NXpNNTYsMzFINTdWMzJINTZ6TTU3LDMxSDU4VjMySDU3ek01OCwzMUg1OVYzMkg1OHpNNTksMzFINjBWMzJINTl6TTYyLDMxSDYzVjMySDYyek02MywzMUg2NFYzMkg2M3pNNywzMkg4VjMzSDd6TTExLDMySDEyVjMzSDExek0xMiwzMkgxM1YzM0gxMnpNMTMsMzJIMTRWMzNIMTN6TTE0LDMySDE1VjMzSDE0ek0xNSwzMkgxNlYzM0gxNXpNMTYsMzJIMTdWMzNIMTZ6TTIxLDMySDIyVjMzSDIxek0yMywzMkgyNFYzM0gyM3pNMjQsMzJIMjVWMzNIMjR6TTI3LDMySDI4VjMzSDI3ek0yOCwzMkgyOVYzM0gyOHpNMjksMzJIMzBWMzNIMjl6TTMwLDMySDMxVjMzSDMwek0zMSwzMkgzMlYzM0gzMXpNMzUsMzJIMzZWMzNIMzV6TTM5LDMySDQwVjMzSDM5ek00MCwzMkg0MVYzM0g0MHpNNDMsMzJINDRWMzNINDN6TTQ1LDMySDQ2VjMzSDQ1ek00NywzMkg0OFYzM0g0N3pNNTAsMzJINTFWMzNINTB6TTUxLDMySDUyVjMzSDUxek01NSwzMkg1NlYzM0g1NXpNNTksMzJINjBWMzNINTl6TTYwLDMySDYxVjMzSDYwek02MywzMkg2NFYzM0g2M3pNNCwzM0g1VjM0SDR6TTUsMzNINlYzNEg1ek03LDMzSDhWMzRIN3pNOSwzM0gxMFYzNEg5ek0xMSwzM0gxMlYzNEgxMXpNMTcsMzNIMThWMzRIMTd6TTE4LDMzSDE5VjM0SDE4ek0yMCwzM0gyMVYzNEgyMHpNMjIsMzNIMjNWMzRIMjJ6TTI1LDMzSDI2VjM0SDI1ek0yNiwzM0gyN1YzNEgyNnpNMzEsMzNIMzJWMzRIMzF6TTMzLDMzSDM0VjM0SDMzek0zNSwzM0gzNlYzNEgzNXpNMzYsMzNIMzdWMzRIMzZ6TTM3LDMzSDM4VjM0SDM3ek0zOCwzM0gzOVYzNEgzOHpNNDEsMzNINDJWMzRINDF6TTQzLDMzSDQ0VjM0SDQzek00NCwzM0g0NVYzNEg0NHpNNDYsMzNINDdWMzRINDZ6TTQ3LDMzSDQ4VjM0SDQ3ek00OCwzM0g0OVYzNEg0OHpNNTAsMzNINTFWMzRINTB6TTU1LDMzSDU2VjM0SDU1ek01NywzM0g1OFYzNEg1N3pNNTksMzNINjBWMzRINTl6TTYwLDMzSDYxVjM0SDYwek02MSwzM0g2MlYzNEg2MXpNNjMsMzNINjRWMzRINjN6TTMsMzRINFYzNUgzek00LDM0SDVWMzVINHpNNiwzNEg3VjM1SDZ6TTcsMzRIOFYzNUg3ek0xMSwzNEgxMlYzNUgxMXpNMTMsMzRIMTRWMzVIMTN6TTE0LDM0SDE1VjM1SDE0ek0xNSwzNEgxNlYzNUgxNXpNMTcsMzRIMThWMzVIMTd6TTE5LDM0SDIwVjM1SDE5ek0yMCwzNEgyMVYzNUgyMHpNMjIsMzRIMjNWMzVIMjJ6TTIzLDM0SDI0VjM1SDIzek0yNCwzNEgyNVYzNUgyNHpNMjUsMzRIMjZWMzVIMjV6TTI2LDM0SDI3VjM1SDI2ek0zMCwzNEgzMVYzNUgzMHpNMzEsMzRIMzJWMzVIMzF6TTM1LDM0SDM2VjM1SDM1ek0zNiwzNEgzN1YzNUgzNnpNNDAsMzRINDFWMzVINDB6TTQyLDM0SDQzVjM1SDQyek00NSwzNEg0NlYzNUg0NXpNNDYsMzRINDdWMzVINDZ6TTQ3LDM0SDQ4VjM1SDQ3ek00OSwzNEg1MFYzNUg0OXpNNTEsMzRINTJWMzVINTF6TTUzLDM0SDU0VjM1SDUzek01NCwzNEg1NVYzNUg1NHpNNTUsMzRINTZWMzVINTV6TTU5LDM0SDYwVjM1SDU5ek02MiwzNEg2M1YzNUg2MnpNNjMsMzRINjRWMzVINjN6TTMsMzVINFYzNkgzek03LDM1SDhWMzZIN3pNOCwzNUg5VjM2SDh6TTksMzVIMTBWMzZIOXpNMTAsMzVIMTFWMzZIMTB6TTExLDM1SDEyVjM2SDExek0xMywzNUgxNFYzNkgxM3pNMTQsMzVIMTVWMzZIMTR6TTE2LDM1SDE3VjM2SDE2ek0xNywzNUgxOFYzNkgxN3pNMTksMzVIMjBWMzZIMTl6TTIwLDM1SDIxVjM2SDIwek0yMiwzNUgyM1YzNkgyMnpNMjcsMzVIMjhWMzZIMjd6TTI4LDM1SDI5VjM2SDI4ek0zMSwzNUgzMlYzNkgzMXpNMzIsMzVIMzNWMzZIMzJ6TTMzLDM1SDM0VjM2SDMzek0zNCwzNUgzNVYzNkgzNHpNMzUsMzVIMzZWMzZIMzV6TTM2LDM1SDM3VjM2SDM2ek0zOCwzNUgzOVYzNkgzOHpNMzksMzVINDBWMzZIMzl6TTQ0LDM1SDQ1VjM2SDQ0ek00OCwzNUg0OVYzNkg0OHpNNDksMzVINTBWMzZINDl6TTUwLDM1SDUxVjM2SDUwek01MSwzNUg1MlYzNkg1MXpNNTIsMzVINTNWMzZINTJ6TTUzLDM1SDU0VjM2SDUzek01NCwzNUg1NVYzNkg1NHpNNTUsMzVINTZWMzZINTV6TTU2LDM1SDU3VjM2SDU2ek01NywzNUg1OFYzNkg1N3pNNTgsMzVINTlWMzZINTh6TTU5LDM1SDYwVjM2SDU5ek02MCwzNUg2MVYzNkg2MHpNNjIsMzVINjNWMzZINjJ6TTYzLDM1SDY0VjM2SDYzek0zLDM2SDRWMzdIM3pNNiwzNkg3VjM3SDZ6TTcsMzZIOFYzN0g3ek0xMCwzNkgxMVYzN0gxMHpNMTEsMzZIMTJWMzdIMTF6TTEyLDM2SDEzVjM3SDEyek0xNCwzNkgxNVYzN0gxNHpNMTYsMzZIMTdWMzdIMTZ6TTE4LDM2SDE5VjM3SDE4ek0xOSwzNkgyMFYzN0gxOXpNMjIsMzZIMjNWMzdIMjJ6TTIzLDM2SDI0VjM3SDIzek0yNCwzNkgyNVYzN0gyNHpNMjYsMzZIMjdWMzdIMjZ6TTI3LDM2SDI4VjM3SDI3ek0zMCwzNkgzMVYzN0gzMHpNMzEsMzZIMzJWMzdIMzF6TTMzLDM2SDM0VjM3SDMzek0zNCwzNkgzNVYzN0gzNHpNMzUsMzZIMzZWMzdIMzV6TTM4LDM2SDM5VjM3SDM4ek00MCwzNkg0MVYzN0g0MHpNNDIsMzZINDNWMzdINDJ6TTQzLDM2SDQ0VjM3SDQzek00NCwzNkg0NVYzN0g0NHpNNDUsMzZINDZWMzdINDV6TTQ3LDM2SDQ4VjM3SDQ3ek00OCwzNkg0OVYzN0g0OHpNNTUsMzZINTZWMzdINTV6TTU2LDM2SDU3VjM3SDU2ek01OCwzNkg1OVYzN0g1OHpNNjEsMzZINjJWMzdINjF6TTQsMzdINVYzOEg0ek01LDM3SDZWMzhINXpNNiwzN0g3VjM4SDZ6TTgsMzdIOVYzOEg4ek05LDM3SDEwVjM4SDl6TTEyLDM3SDEzVjM4SDEyek0xNCwzN0gxNVYzOEgxNHpNMTUsMzdIMTZWMzhIMTV6TTE5LDM3SDIwVjM4SDE5ek0yMCwzN0gyMVYzOEgyMHpNMjYsMzdIMjdWMzhIMjZ6TTI3LDM3SDI4VjM4SDI3ek0zMCwzN0gzMVYzOEgzMHpNMzEsMzdIMzJWMzhIMzF6TTM0LDM3SDM1VjM4SDM0ek0zNSwzN0gzNlYzOEgzNXpNMzYsMzdIMzdWMzhIMzZ6TTM5LDM3SDQwVjM4SDM5ek00MSwzN0g0MlYzOEg0MXpNNDIsMzdINDNWMzhINDJ6TTQzLDM3SDQ0VjM4SDQzek00NiwzN0g0N1YzOEg0NnpNNDcsMzdINDhWMzhINDd6TTQ5LDM3SDUwVjM4SDQ5ek01MCwzN0g1MVYzOEg1MHpNNTEsMzdINTJWMzhINTF6TTUyLDM3SDUzVjM4SDUyek01MywzN0g1NFYzOEg1M3pNNjIsMzdINjNWMzhINjJ6TTYzLDM3SDY0VjM4SDYzek00LDM4SDVWMzlINHpNNywzOEg4VjM5SDd6TTExLDM4SDEyVjM5SDExek0xMiwzOEgxM1YzOUgxMnpNMTcsMzhIMThWMzlIMTd6TTIwLDM4SDIxVjM5SDIwek0yMiwzOEgyM1YzOUgyMnpNMjMsMzhIMjRWMzlIMjN6TTI0LDM4SDI1VjM5SDI0ek0yNSwzOEgyNlYzOUgyNXpNMjgsMzhIMjlWMzlIMjh6TTMyLDM4SDMzVjM5SDMyek0zMywzOEgzNFYzOUgzM3pNMzQsMzhIMzVWMzlIMzR6TTM3LDM4SDM4VjM5SDM3ek0zOSwzOEg0MFYzOUgzOXpNNDIsMzhINDNWMzlINDJ6TTQ1LDM4SDQ2VjM5SDQ1ek00OSwzOEg1MFYzOUg0OXpNNTEsMzhINTJWMzlINTF6TTU0LDM4SDU1VjM5SDU0ek01NSwzOEg1NlYzOUg1NXpNNjAsMzhINjFWMzlINjB6TTksMzlIMTBWNDBIOXpNMTEsMzlIMTJWNDBIMTF6TTE0LDM5SDE1VjQwSDE0ek0xNSwzOUgxNlY0MEgxNXpNMTYsMzlIMTdWNDBIMTZ6TTE3LDM5SDE4VjQwSDE3ek0xOSwzOUgyMFY0MEgxOXpNMjIsMzlIMjNWNDBIMjJ6TTI0LDM5SDI1VjQwSDI0ek0yNSwzOUgyNlY0MEgyNXpNMjgsMzlIMjlWNDBIMjh6TTMyLDM5SDMzVjQwSDMyek0zMywzOUgzNFY0MEgzM3pNMzgsMzlIMzlWNDBIMzh6TTQzLDM5SDQ0VjQwSDQzek00NiwzOUg0N1Y0MEg0NnpNNDcsMzlINDhWNDBINDd6TTQ5LDM5SDUwVjQwSDQ5ek01MCwzOUg1MVY0MEg1MHpNNTIsMzlINTNWNDBINTJ6TTUzLDM5SDU0VjQwSDUzek01NCwzOUg1NVY0MEg1NHpNNTYsMzlINTdWNDBINTZ6TTU3LDM5SDU4VjQwSDU3ek02MCwzOUg2MVY0MEg2MHpNNjIsMzlINjNWNDBINjJ6TTYsNDBIN1Y0MUg2ek03LDQwSDhWNDFIN3pNOCw0MEg5VjQxSDh6TTEwLDQwSDExVjQxSDEwek0xMiw0MEgxM1Y0MUgxMnpNMTMsNDBIMTRWNDFIMTN6TTE2LDQwSDE3VjQxSDE2ek0xNyw0MEgxOFY0MUgxN3pNMTgsNDBIMTlWNDFIMTh6TTIxLDQwSDIyVjQxSDIxek0yMiw0MEgyM1Y0MUgyMnpNMjMsNDBIMjRWNDFIMjN6TTI1LDQwSDI2VjQxSDI1ek0yNiw0MEgyN1Y0MUgyNnpNMjcsNDBIMjhWNDFIMjd6TTI5LDQwSDMwVjQxSDI5ek0zMCw0MEgzMVY0MUgzMHpNMzEsNDBIMzJWNDFIMzF6TTM2LDQwSDM3VjQxSDM2ek00Miw0MEg0M1Y0MUg0MnpNNDMsNDBINDRWNDFINDN6TTQ1LDQwSDQ2VjQxSDQ1ek00Nyw0MEg0OFY0MUg0N3pNNTIsNDBINTNWNDFINTJ6TTU0LDQwSDU1VjQxSDU0ek01Nyw0MEg1OFY0MUg1N3pNNTgsNDBINTlWNDFINTh6TTYyLDQwSDYzVjQxSDYyek02Myw0MEg2NFY0MUg2M3pNNyw0MUg4VjQySDd6TTgsNDFIOVY0Mkg4ek05LDQxSDEwVjQySDl6TTExLDQxSDEyVjQySDExek0xNyw0MUgxOFY0MkgxN3pNMTgsNDFIMTlWNDJIMTh6TTE5LDQxSDIwVjQySDE5ek0yMCw0MUgyMVY0MkgyMHpNMjEsNDFIMjJWNDJIMjF6TTIyLDQxSDIzVjQySDIyek0yOCw0MUgyOVY0MkgyOHpNMjksNDFIMzBWNDJIMjl6TTMwLDQxSDMxVjQySDMwek0zNiw0MUgzN1Y0MkgzNnpNMzgsNDFIMzlWNDJIMzh6TTQwLDQxSDQxVjQySDQwek00MSw0MUg0MlY0Mkg0MXpNNDMsNDFINDRWNDJINDN6TTQ0LDQxSDQ1VjQySDQ0ek00Niw0MUg0N1Y0Mkg0NnpNNDcsNDFINDhWNDJINDd6TTQ4LDQxSDQ5VjQySDQ4ek01MCw0MUg1MVY0Mkg1MHpNNTQsNDFINTVWNDJINTR6TTU2LDQxSDU3VjQySDU2ek01Nyw0MUg1OFY0Mkg1N3pNNTgsNDFINTlWNDJINTh6TTYyLDQxSDYzVjQySDYyek01LDQySDZWNDNINXpNNyw0Mkg4VjQzSDd6TTgsNDJIOVY0M0g4ek0xMCw0MkgxMVY0M0gxMHpNMTMsNDJIMTRWNDNIMTN6TTE1LDQySDE2VjQzSDE1ek0xOCw0MkgxOVY0M0gxOHpNMTksNDJIMjBWNDNIMTl6TTIxLDQySDIyVjQzSDIxek0yMiw0MkgyM1Y0M0gyMnpNMjMsNDJIMjRWNDNIMjN6TTI0LDQySDI1VjQzSDI0ek0yNiw0MkgyN1Y0M0gyNnpNMjksNDJIMzBWNDNIMjl6TTMwLDQySDMxVjQzSDMwek0zMiw0MkgzM1Y0M0gzMnpNMzMsNDJIMzRWNDNIMzN6TTM0LDQySDM1VjQzSDM0ek0zOSw0Mkg0MFY0M0gzOXpNNDEsNDJINDJWNDNINDF6TTQyLDQySDQzVjQzSDQyek00Myw0Mkg0NFY0M0g0M3pNNDQsNDJINDVWNDNINDR6TTQ3LDQySDQ4VjQzSDQ3ek00OCw0Mkg0OVY0M0g0OHpNNTIsNDJINTNWNDNINTJ6TTU1LDQySDU2VjQzSDU1ek01Niw0Mkg1N1Y0M0g1NnpNNTcsNDJINThWNDNINTd6TTU5LDQySDYwVjQzSDU5ek02Myw0Mkg2NFY0M0g2M3pNMyw0M0g0VjQ0SDN6TTUsNDNINlY0NEg1ek02LDQzSDdWNDRINnpNNyw0M0g4VjQ0SDd6TTgsNDNIOVY0NEg4ek05LDQzSDEwVjQ0SDl6TTEwLDQzSDExVjQ0SDEwek0xMiw0M0gxM1Y0NEgxMnpNMTMsNDNIMTRWNDRIMTN6TTE5LDQzSDIwVjQ0SDE5ek0yMCw0M0gyMVY0NEgyMHpNMjIsNDNIMjNWNDRIMjJ6TTIzLDQzSDI0VjQ0SDIzek0yNCw0M0gyNVY0NEgyNHpNMjcsNDNIMjhWNDRIMjd6TTI4LDQzSDI5VjQ0SDI4ek0yOSw0M0gzMFY0NEgyOXpNMzAsNDNIMzFWNDRIMzB6TTMyLDQzSDMzVjQ0SDMyek0zMyw0M0gzNFY0NEgzM3pNMzQsNDNIMzVWNDRIMzR6TTM2LDQzSDM3VjQ0SDM2ek0zOCw0M0gzOVY0NEgzOHpNMzksNDNINDBWNDRIMzl6TTQxLDQzSDQyVjQ0SDQxek00NCw0M0g0NVY0NEg0NHpNNDYsNDNINDdWNDRINDZ6TTUwLDQzSDUxVjQ0SDUwek01MSw0M0g1MlY0NEg1MXpNNTMsNDNINTRWNDRINTN6TTU0LDQzSDU1VjQ0SDU0ek01Niw0M0g1N1Y0NEg1NnpNNTcsNDNINThWNDRINTd6TTYwLDQzSDYxVjQ0SDYwek02Myw0M0g2NFY0NEg2M3pNNSw0NEg2VjQ1SDV6TTcsNDRIOFY0NUg3ek04LDQ0SDlWNDVIOHpNMTAsNDRIMTFWNDVIMTB6TTEyLDQ0SDEzVjQ1SDEyek0xNCw0NEgxNVY0NUgxNHpNMTYsNDRIMTdWNDVIMTZ6TTE3LDQ0SDE4VjQ1SDE3ek0xOSw0NEgyMFY0NUgxOXpNMjAsNDRIMjFWNDVIMjB6TTIxLDQ0SDIyVjQ1SDIxek0yMiw0NEgyM1Y0NUgyMnpNMjMsNDRIMjRWNDVIMjN6TTI1LDQ0SDI2VjQ1SDI1ek0yNiw0NEgyN1Y0NUgyNnpNMzEsNDRIMzJWNDVIMzF6TTMzLDQ0SDM0VjQ1SDMzek0zNCw0NEgzNVY0NUgzNHpNNDAsNDRINDFWNDVINDB6TTQzLDQ0SDQ0VjQ1SDQzek00NSw0NEg0NlY0NUg0NXpNNDcsNDRINDhWNDVINDd6TTUxLDQ0SDUyVjQ1SDUxek01Miw0NEg1M1Y0NUg1MnpNNTYsNDRINTdWNDVINTZ6TTU3LDQ0SDU4VjQ1SDU3ek01OCw0NEg1OVY0NUg1OHpNMyw0NUg0VjQ2SDN6TTQsNDVINVY0Nkg0ek01LDQ1SDZWNDZINXpNNiw0NUg3VjQ2SDZ6TTgsNDVIOVY0Nkg4ek05LDQ1SDEwVjQ2SDl6TTEwLDQ1SDExVjQ2SDEwek0xMSw0NUgxMlY0NkgxMXpNMTMsNDVIMTRWNDZIMTN6TTE2LDQ1SDE3VjQ2SDE2ek0xOCw0NUgxOVY0NkgxOHpNMTksNDVIMjBWNDZIMTl6TTIwLDQ1SDIxVjQ2SDIwek0yMiw0NUgyM1Y0NkgyMnpNMzAsNDVIMzFWNDZIMzB6TTMxLDQ1SDMyVjQ2SDMxek0zMiw0NUgzM1Y0NkgzMnpNMzUsNDVIMzZWNDZIMzV6TTM3LDQ1SDM4VjQ2SDM3ek0zOSw0NUg0MFY0NkgzOXpNNDAsNDVINDFWNDZINDB6TTQyLDQ1SDQzVjQ2SDQyek00OCw0NUg0OVY0Nkg0OHpNNDksNDVINTBWNDZINDl6TTUxLDQ1SDUyVjQ2SDUxek01Myw0NUg1NFY0Nkg1M3pNNTQsNDVINTVWNDZINTR6TTU2LDQ1SDU3VjQ2SDU2ek01Nyw0NUg1OFY0Nkg1N3pNNTksNDVINjBWNDZINTl6TTYwLDQ1SDYxVjQ2SDYwek02MSw0NUg2MlY0Nkg2MXpNNjIsNDVINjNWNDZINjJ6TTYzLDQ1SDY0VjQ2SDYzek01LDQ2SDZWNDdINXpNNiw0Nkg3VjQ3SDZ6TTcsNDZIOFY0N0g3ek0xMiw0NkgxM1Y0N0gxMnpNMTMsNDZIMTRWNDdIMTN6TTE3LDQ2SDE4VjQ3SDE3ek0xOCw0NkgxOVY0N0gxOHpNMTksNDZIMjBWNDdIMTl6TTI2LDQ2SDI3VjQ3SDI2ek0zMiw0NkgzM1Y0N0gzMnpNMzUsNDZIMzZWNDdIMzV6TTM3LDQ2SDM4VjQ3SDM3ek0zOCw0NkgzOVY0N0gzOHpNNDAsNDZINDFWNDdINDB6TTQxLDQ2SDQyVjQ3SDQxek00Myw0Nkg0NFY0N0g0M3pNNDQsNDZINDVWNDdINDR6TTQ5LDQ2SDUwVjQ3SDQ5ek01MSw0Nkg1MlY0N0g1MXpNNTQsNDZINTVWNDdINTR6TTU1LDQ2SDU2VjQ3SDU1ek01OSw0Nkg2MFY0N0g1OXpNNSw0N0g2VjQ4SDV6TTksNDdIMTBWNDhIOXpNMTAsNDdIMTFWNDhIMTB6TTExLDQ3SDEyVjQ4SDExek0xNCw0N0gxNVY0OEgxNHpNMTYsNDdIMTdWNDhIMTZ6TTE4LDQ3SDE5VjQ4SDE4ek0yMCw0N0gyMVY0OEgyMHpNMjEsNDdIMjJWNDhIMjF6TTIyLDQ3SDIzVjQ4SDIyek0yNSw0N0gyNlY0OEgyNXpNMjgsNDdIMjlWNDhIMjh6TTMwLDQ3SDMxVjQ4SDMwek0zMyw0N0gzNFY0OEgzM3pNMzQsNDdIMzVWNDhIMzR6TTM1LDQ3SDM2VjQ4SDM1ek0zNiw0N0gzN1Y0OEgzNnpNMzcsNDdIMzhWNDhIMzd6TTM5LDQ3SDQwVjQ4SDM5ek00MSw0N0g0MlY0OEg0MXpNNDIsNDdINDNWNDhINDJ6TTQ2LDQ3SDQ3VjQ4SDQ2ek00OCw0N0g0OVY0OEg0OHpNNDksNDdINTBWNDhINDl6TTUwLDQ3SDUxVjQ4SDUwek01MSw0N0g1MlY0OEg1MXpNNTMsNDdINTRWNDhINTN6TTU0LDQ3SDU1VjQ4SDU0ek01NSw0N0g1NlY0OEg1NXpNNTYsNDdINTdWNDhINTZ6TTU3LDQ3SDU4VjQ4SDU3ek01OCw0N0g1OVY0OEg1OHpNNjAsNDdINjFWNDhINjB6TTYxLDQ3SDYyVjQ4SDYxek02Miw0N0g2M1Y0OEg2MnpNNCw0OEg1VjQ5SDR6TTYsNDhIN1Y0OUg2ek04LDQ4SDlWNDlIOHpNMTAsNDhIMTFWNDlIMTB6TTExLDQ4SDEyVjQ5SDExek0xMiw0OEgxM1Y0OUgxMnpNMTcsNDhIMThWNDlIMTd6TTE4LDQ4SDE5VjQ5SDE4ek0xOSw0OEgyMFY0OUgxOXpNMjEsNDhIMjJWNDlIMjF6TTIzLDQ4SDI0VjQ5SDIzek0yNSw0OEgyNlY0OUgyNXpNMjYsNDhIMjdWNDlIMjZ6TTI3LDQ4SDI4VjQ5SDI3ek0zMCw0OEgzMVY0OUgzMHpNMzEsNDhIMzJWNDlIMzF6TTM3LDQ4SDM4VjQ5SDM3ek0zOSw0OEg0MFY0OUgzOXpNNDAsNDhINDFWNDlINDB6TTQxLDQ4SDQyVjQ5SDQxek00Miw0OEg0M1Y0OUg0MnpNNDQsNDhINDVWNDlINDR6TTQ2LDQ4SDQ3VjQ5SDQ2ek00Nyw0OEg0OFY0OUg0N3pNNDksNDhINTBWNDlINDl6TTUxLDQ4SDUyVjQ5SDUxek01Miw0OEg1M1Y0OUg1MnpNNTcsNDhINThWNDlINTd6TTU4LDQ4SDU5VjQ5SDU4ek02Miw0OEg2M1Y0OUg2MnpNNjMsNDhINjRWNDlINjN6TTMsNDlINFY1MEgzek05LDQ5SDEwVjUwSDl6TTEwLDQ5SDExVjUwSDEwek0xMSw0OUgxMlY1MEgxMXpNMTMsNDlIMTRWNTBIMTN6TTE1LDQ5SDE2VjUwSDE1ek0xNyw0OUgxOFY1MEgxN3pNMjAsNDlIMjFWNTBIMjB6TTIxLDQ5SDIyVjUwSDIxek0yNCw0OUgyNVY1MEgyNHpNMjUsNDlIMjZWNTBIMjV6TTMzLDQ5SDM0VjUwSDMzek0zNiw0OUgzN1Y1MEgzNnpNMzksNDlINDBWNTBIMzl6TTQyLDQ5SDQzVjUwSDQyek00Myw0OUg0NFY1MEg0M3pNNDUsNDlINDZWNTBINDV6TTQ4LDQ5SDQ5VjUwSDQ4ek01MCw0OUg1MVY1MEg1MHpNNTQsNDlINTVWNTBINTR6TTU1LDQ5SDU2VjUwSDU1ek01Nyw0OUg1OFY1MEg1N3pNNTgsNDlINTlWNTBINTh6TTYwLDQ5SDYxVjUwSDYwek02Miw0OUg2M1Y1MEg2MnpNNjMsNDlINjRWNTBINjN6TTQsNTBINVY1MUg0ek02LDUwSDdWNTFINnpNOCw1MEg5VjUxSDh6TTExLDUwSDEyVjUxSDExek0xMyw1MEgxNFY1MUgxM3pNMTQsNTBIMTVWNTFIMTR6TTE1LDUwSDE2VjUxSDE1ek0xNiw1MEgxN1Y1MUgxNnpNMTcsNTBIMThWNTFIMTd6TTE5LDUwSDIwVjUxSDE5ek0yMCw1MEgyMVY1MUgyMHpNMjEsNTBIMjJWNTFIMjF6TTIzLDUwSDI0VjUxSDIzek0yNCw1MEgyNVY1MUgyNHpNMjUsNTBIMjZWNTFIMjV6TTI2LDUwSDI3VjUxSDI2ek0yNyw1MEgyOFY1MUgyN3pNMjgsNTBIMjlWNTFIMjh6TTI5LDUwSDMwVjUxSDI5ek0zMSw1MEgzMlY1MUgzMXpNMzIsNTBIMzNWNTFIMzJ6TTMzLDUwSDM0VjUxSDMzek0zNCw1MEgzNVY1MUgzNHpNNDIsNTBINDNWNTFINDJ6TTQzLDUwSDQ0VjUxSDQzek00NSw1MEg0NlY1MUg0NXpNNDcsNTBINDhWNTFINDd6TTQ4LDUwSDQ5VjUxSDQ4ek00OSw1MEg1MFY1MUg0OXpNNTEsNTBINTJWNTFINTF6TTUyLDUwSDUzVjUxSDUyek01Myw1MEg1NFY1MUg1M3pNNTQsNTBINTVWNTFINTR6TTU1LDUwSDU2VjUxSDU1ek01Niw1MEg1N1Y1MUg1NnpNNTgsNTBINTlWNTFINTh6TTMsNTFINFY1Mkgzek00LDUxSDVWNTJINHpNNiw1MUg3VjUySDZ6TTcsNTFIOFY1Mkg3ek05LDUxSDEwVjUySDl6TTEwLDUxSDExVjUySDEwek0xMiw1MUgxM1Y1MkgxMnpNMTMsNTFIMTRWNTJIMTN6TTE0LDUxSDE1VjUySDE0ek0xNSw1MUgxNlY1MkgxNXpNMTcsNTFIMThWNTJIMTd6TTE4LDUxSDE5VjUySDE4ek0xOSw1MUgyMFY1MkgxOXpNMjAsNTFIMjFWNTJIMjB6TTIxLDUxSDIyVjUySDIxek0yMyw1MUgyNFY1MkgyM3pNMjQsNTFIMjVWNTJIMjR6TTI1LDUxSDI2VjUySDI1ek0yNyw1MUgyOFY1MkgyN3pNMjgsNTFIMjlWNTJIMjh6TTMzLDUxSDM0VjUySDMzek0zNCw1MUgzNVY1MkgzNHpNMzUsNTFIMzZWNTJIMzV6TTM4LDUxSDM5VjUySDM4ek0zOSw1MUg0MFY1MkgzOXpNNDAsNTFINDFWNTJINDB6TTQ1LDUxSDQ2VjUySDQ1ek00Niw1MUg0N1Y1Mkg0NnpNNTEsNTFINTJWNTJINTF6TTUyLDUxSDUzVjUySDUyek01NCw1MUg1NVY1Mkg1NHpNNTYsNTFINTdWNTJINTZ6TTU3LDUxSDU4VjUySDU3ek02MCw1MUg2MVY1Mkg2MHpNNjIsNTFINjNWNTJINjJ6TTUsNTJINlY1M0g1ek0xMyw1MkgxNFY1M0gxM3pNMTgsNTJIMTlWNTNIMTh6TTE5LDUySDIwVjUzSDE5ek0yMCw1MkgyMVY1M0gyMHpNMjEsNTJIMjJWNTNIMjF6TTIyLDUySDIzVjUzSDIyek0yNCw1MkgyNVY1M0gyNHpNMjUsNTJIMjZWNTNIMjV6TTI2LDUySDI3VjUzSDI2ek0yNyw1MkgyOFY1M0gyN3pNMjksNTJIMzBWNTNIMjl6TTMxLDUySDMyVjUzSDMxek0zMiw1MkgzM1Y1M0gzMnpNMzMsNTJIMzRWNTNIMzN6TTM1LDUySDM2VjUzSDM1ek0zNiw1MkgzN1Y1M0gzNnpNMzgsNTJIMzlWNTNIMzh6TTM5LDUySDQwVjUzSDM5ek00MCw1Mkg0MVY1M0g0MHpNNDUsNTJINDZWNTNINDV6TTQ2LDUySDQ3VjUzSDQ2ek01MCw1Mkg1MVY1M0g1MHpNNTgsNTJINTlWNTNINTh6TTYxLDUySDYyVjUzSDYxek01LDUzSDZWNTRINXpNNiw1M0g3VjU0SDZ6TTcsNTNIOFY1NEg3ek04LDUzSDlWNTRIOHpNOSw1M0gxMFY1NEg5ek0xMSw1M0gxMlY1NEgxMXpNMTMsNTNIMTRWNTRIMTN6TTE3LDUzSDE4VjU0SDE3ek0xOCw1M0gxOVY1NEgxOHpNMTksNTNIMjBWNTRIMTl6TTIwLDUzSDIxVjU0SDIwek0yMyw1M0gyNFY1NEgyM3pNMjQsNTNIMjVWNTRIMjR6TTI1LDUzSDI2VjU0SDI1ek0yNiw1M0gyN1Y1NEgyNnpNMjcsNTNIMjhWNTRIMjd6TTI4LDUzSDI5VjU0SDI4ek0zMCw1M0gzMVY1NEgzMHpNMzEsNTNIMzJWNTRIMzF6TTMzLDUzSDM0VjU0SDMzek0zNCw1M0gzNVY1NEgzNHpNMzcsNTNIMzhWNTRIMzd6TTM5LDUzSDQwVjU0SDM5ek00MCw1M0g0MVY1NEg0MHpNNDEsNTNINDJWNTRINDF6TTQyLDUzSDQzVjU0SDQyek00Myw1M0g0NFY1NEg0M3pNNDUsNTNINDZWNTRINDV6TTQ4LDUzSDQ5VjU0SDQ4ek01Niw1M0g1N1Y1NEg1NnpNNTcsNTNINThWNTRINTd6TTU4LDUzSDU5VjU0SDU4ek02MCw1M0g2MVY1NEg2MHpNNjEsNTNINjJWNTRINjF6TTYyLDUzSDYzVjU0SDYyek02Myw1M0g2NFY1NEg2M3pNMyw1NEg0VjU1SDN6TTQsNTRINVY1NUg0ek01LDU0SDZWNTVINXpNNyw1NEg4VjU1SDd6TTEyLDU0SDEzVjU1SDEyek0xMyw1NEgxNFY1NUgxM3pNMTcsNTRIMThWNTVIMTd6TTE5LDU0SDIwVjU1SDE5ek0yMSw1NEgyMlY1NUgyMXpNMjIsNTRIMjNWNTVIMjJ6TTIzLDU0SDI0VjU1SDIzek0yNCw1NEgyNVY1NUgyNHpNMjUsNTRIMjZWNTVIMjV6TTI2LDU0SDI3VjU1SDI2ek0yOCw1NEgyOVY1NUgyOHpNMzEsNTRIMzJWNTVIMzF6TTMyLDU0SDMzVjU1SDMyek0zNyw1NEgzOFY1NUgzN3pNMzgsNTRIMzlWNTVIMzh6TTQwLDU0SDQxVjU1SDQwek00MSw1NEg0MlY1NUg0MXpNNDIsNTRINDNWNTVINDJ6TTQ0LDU0SDQ1VjU1SDQ0ek00OCw1NEg0OVY1NUg0OHpNNDksNTRINTBWNTVINDl6TTUwLDU0SDUxVjU1SDUwek01MSw1NEg1MlY1NUg1MXpNNTMsNTRINTRWNTVINTN6TTU1LDU0SDU2VjU1SDU1ek01Nyw1NEg1OFY1NUg1N3pNNTgsNTRINTlWNTVINTh6TTYzLDU0SDY0VjU1SDYzek0zLDU1SDRWNTZIM3pNNCw1NUg1VjU2SDR6TTUsNTVINlY1Nkg1ek02LDU1SDdWNTZINnpNOSw1NUgxMFY1Nkg5ek0xMSw1NUgxMlY1NkgxMXpNMTMsNTVIMTRWNTZIMTN6TTE0LDU1SDE1VjU2SDE0ek0xNSw1NUgxNlY1NkgxNXpNMTYsNTVIMTdWNTZIMTZ6TTE3LDU1SDE4VjU2SDE3ek0yMyw1NUgyNFY1NkgyM3pNMzEsNTVIMzJWNTZIMzF6TTMyLDU1SDMzVjU2SDMyek0zMyw1NUgzNFY1NkgzM3pNMzQsNTVIMzVWNTZIMzR6TTM1LDU1SDM2VjU2SDM1ek0zOCw1NUgzOVY1NkgzOHpNMzksNTVINDBWNTZIMzl6TTQxLDU1SDQyVjU2SDQxek00Miw1NUg0M1Y1Nkg0MnpNNDYsNTVINDdWNTZINDZ6TTQ4LDU1SDQ5VjU2SDQ4ek00OSw1NUg1MFY1Nkg0OXpNNTAsNTVINTFWNTZINTB6TTUxLDU1SDUyVjU2SDUxek01Miw1NUg1M1Y1Nkg1MnpNNTMsNTVINTRWNTZINTN6TTU0LDU1SDU1VjU2SDU0ek01NSw1NUg1NlY1Nkg1NXpNNTYsNTVINTdWNTZINTZ6TTU3LDU1SDU4VjU2SDU3ek01OCw1NUg1OVY1Nkg1OHpNNTksNTVINjBWNTZINTl6TTYwLDU1SDYxVjU2SDYwek0xMSw1NkgxMlY1N0gxMXpNMTQsNTZIMTVWNTdIMTR6TTE1LDU2SDE2VjU3SDE1ek0xNyw1NkgxOFY1N0gxN3pNMjIsNTZIMjNWNTdIMjJ6TTIzLDU2SDI0VjU3SDIzek0yNCw1NkgyNVY1N0gyNHpNMjUsNTZIMjZWNTdIMjV6TTI2LDU2SDI3VjU3SDI2ek0yNyw1NkgyOFY1N0gyN3pNMjgsNTZIMjlWNTdIMjh6TTI5LDU2SDMwVjU3SDI5ek0zMSw1NkgzMlY1N0gzMXpNMzUsNTZIMzZWNTdIMzV6TTM3LDU2SDM4VjU3SDM3ek0zOSw1Nkg0MFY1N0gzOXpNNDAsNTZINDFWNTdINDB6TTQ0LDU2SDQ1VjU3SDQ0ek00NSw1Nkg0NlY1N0g0NXpNNDYsNTZINDdWNTdINDZ6TTQ3LDU2SDQ4VjU3SDQ3ek01NCw1Nkg1NVY1N0g1NHpNNTUsNTZINTZWNTdINTV6TTU5LDU2SDYwVjU3SDU5ek02MSw1Nkg2MlY1N0g2MXpNMyw1N0g0VjU4SDN6TTQsNTdINVY1OEg0ek01LDU3SDZWNThINXpNNiw1N0g3VjU4SDZ6TTcsNTdIOFY1OEg3ek04LDU3SDlWNThIOHpNOSw1N0gxMFY1OEg5ek0xMiw1N0gxM1Y1OEgxMnpNMTQsNTdIMTVWNThIMTR6TTE1LDU3SDE2VjU4SDE1ek0xNiw1N0gxN1Y1OEgxNnpNMTcsNTdIMThWNThIMTd6TTIyLDU3SDIzVjU4SDIyek0yMyw1N0gyNFY1OEgyM3pNMjUsNTdIMjZWNThIMjV6TTI2LDU3SDI3VjU4SDI2ek0yNyw1N0gyOFY1OEgyN3pNMjgsNTdIMjlWNThIMjh6TTI5LDU3SDMwVjU4SDI5ek0zMSw1N0gzMlY1OEgzMXpNMzMsNTdIMzRWNThIMzN6TTM1LDU3SDM2VjU4SDM1ek0zNiw1N0gzN1Y1OEgzNnpNMzgsNTdIMzlWNThIMzh6TTM5LDU3SDQwVjU4SDM5ek00MSw1N0g0MlY1OEg0MXpNNDMsNTdINDRWNThINDN6TTQ2LDU3SDQ3VjU4SDQ2ek00Nyw1N0g0OFY1OEg0N3pNNDgsNTdINDlWNThINDh6TTUyLDU3SDUzVjU4SDUyek01Myw1N0g1NFY1OEg1M3pNNTQsNTdINTVWNThINTR6TTU1LDU3SDU2VjU4SDU1ek01Nyw1N0g1OFY1OEg1N3pNNTksNTdINjBWNThINTl6TTYyLDU3SDYzVjU4SDYyek02Myw1N0g2NFY1OEg2M3pNMyw1OEg0VjU5SDN6TTksNThIMTBWNTlIOXpNMTEsNThIMTJWNTlIMTF6TTEyLDU4SDEzVjU5SDEyek0xNyw1OEgxOFY1OUgxN3pNMjAsNThIMjFWNTlIMjB6TTIxLDU4SDIyVjU5SDIxek0yNCw1OEgyNVY1OUgyNHpNMjUsNThIMjZWNTlIMjV6TTMwLDU4SDMxVjU5SDMwek0zMSw1OEgzMlY1OUgzMXpNMzUsNThIMzZWNTlIMzV6TTM2LDU4SDM3VjU5SDM2ek0zNyw1OEgzOFY1OUgzN3pNMzgsNThIMzlWNTlIMzh6TTM5LDU4SDQwVjU5SDM5ek00MCw1OEg0MVY1OUg0MHpNNDQsNThINDVWNTlINDR6TTQ1LDU4SDQ2VjU5SDQ1ek00Niw1OEg0N1Y1OUg0NnpNNDgsNThINDlWNTlINDh6TTQ5LDU4SDUwVjU5SDQ5ek01MSw1OEg1MlY1OUg1MXpNNTIsNThINTNWNTlINTJ6TTU1LDU4SDU2VjU5SDU1ek01OSw1OEg2MFY1OUg1OXpNNjAsNThINjFWNTlINjB6TTYzLDU4SDY0VjU5SDYzek0zLDU5SDRWNjBIM3pNNSw1OUg2VjYwSDV6TTYsNTlIN1Y2MEg2ek03LDU5SDhWNjBIN3pNOSw1OUgxMFY2MEg5ek0xMSw1OUgxMlY2MEgxMXpNMTUsNTlIMTZWNjBIMTV6TTE2LDU5SDE3VjYwSDE2ek0xNyw1OUgxOFY2MEgxN3pNMTgsNTlIMTlWNjBIMTh6TTE5LDU5SDIwVjYwSDE5ek0yMCw1OUgyMVY2MEgyMHpNMjEsNTlIMjJWNjBIMjF6TTIzLDU5SDI0VjYwSDIzek0yNSw1OUgyNlY2MEgyNXpNMjgsNTlIMjlWNjBIMjh6TTMwLDU5SDMxVjYwSDMwek0zMSw1OUgzMlY2MEgzMXpNMzIsNTlIMzNWNjBIMzJ6TTMzLDU5SDM0VjYwSDMzek0zNCw1OUgzNVY2MEgzNHpNMzUsNTlIMzZWNjBIMzV6TTM2LDU5SDM3VjYwSDM2ek0zNyw1OUgzOFY2MEgzN3pNMzksNTlINDBWNjBIMzl6TTQwLDU5SDQxVjYwSDQwek00MSw1OUg0MlY2MEg0MXpNNDIsNTlINDNWNjBINDJ6TTQ0LDU5SDQ1VjYwSDQ0ek00NSw1OUg0NlY2MEg0NXpNNTEsNTlINTJWNjBINTF6TTUyLDU5SDUzVjYwSDUyek01NCw1OUg1NVY2MEg1NHpNNTUsNTlINTZWNjBINTV6TTU2LDU5SDU3VjYwSDU2ek01Nyw1OUg1OFY2MEg1N3pNNTgsNTlINTlWNjBINTh6TTU5LDU5SDYwVjYwSDU5ek02MCw1OUg2MVY2MEg2MHpNNjIsNTlINjNWNjBINjJ6TTYzLDU5SDY0VjYwSDYzek0zLDYwSDRWNjFIM3pNNSw2MEg2VjYxSDV6TTYsNjBIN1Y2MUg2ek03LDYwSDhWNjFIN3pNOSw2MEgxMFY2MUg5ek0xMSw2MEgxMlY2MUgxMXpNMTMsNjBIMTRWNjFIMTN6TTE3LDYwSDE4VjYxSDE3ek0xOCw2MEgxOVY2MUgxOHpNMTksNjBIMjBWNjFIMTl6TTIzLDYwSDI0VjYxSDIzek0yNSw2MEgyNlY2MUgyNXpNMjYsNjBIMjdWNjFIMjZ6TTI3LDYwSDI4VjYxSDI3ek0yOCw2MEgyOVY2MUgyOHpNMjksNjBIMzBWNjFIMjl6TTMwLDYwSDMxVjYxSDMwek0zNCw2MEgzNVY2MUgzNHpNMzgsNjBIMzlWNjFIMzh6TTM5LDYwSDQwVjYxSDM5ek00NSw2MEg0NlY2MUg0NXpNNDYsNjBINDdWNjFINDZ6TTUxLDYwSDUyVjYxSDUxek01Miw2MEg1M1Y2MUg1MnpNNTcsNjBINThWNjFINTd6TTU5LDYwSDYwVjYxSDU5ek02Myw2MEg2NFY2MUg2M3pNMyw2MUg0VjYySDN6TTUsNjFINlY2Mkg1ek02LDYxSDdWNjJINnpNNyw2MUg4VjYySDd6TTksNjFIMTBWNjJIOXpNMTEsNjFIMTJWNjJIMTF6TTE1LDYxSDE2VjYySDE1ek0xNyw2MUgxOFY2MkgxN3pNMTgsNjFIMTlWNjJIMTh6TTIyLDYxSDIzVjYySDIyek0yNCw2MUgyNVY2MkgyNHpNMjYsNjFIMjdWNjJIMjZ6TTI3LDYxSDI4VjYySDI3ek0zMSw2MUgzMlY2MkgzMXpNMzIsNjFIMzNWNjJIMzJ6TTM2LDYxSDM3VjYySDM2ek0zOSw2MUg0MFY2MkgzOXpNNDAsNjFINDFWNjJINDB6TTQxLDYxSDQyVjYySDQxek00Miw2MUg0M1Y2Mkg0MnpNNDQsNjFINDVWNjJINDR6TTQ4LDYxSDQ5VjYySDQ4ek01MCw2MUg1MVY2Mkg1MHpNNTEsNjFINTJWNjJINTF6TTU2LDYxSDU3VjYySDU2ek01Nyw2MUg1OFY2Mkg1N3pNNjEsNjFINjJWNjJINjF6TTYzLDYxSDY0VjYySDYzek0zLDYySDRWNjNIM3pNOSw2MkgxMFY2M0g5ek0xMiw2MkgxM1Y2M0gxMnpNMTQsNjJIMTVWNjNIMTR6TTE2LDYySDE3VjYzSDE2ek0xNyw2MkgxOFY2M0gxN3pNMjIsNjJIMjNWNjNIMjJ6TTIzLDYySDI0VjYzSDIzek0yNCw2MkgyNVY2M0gyNHpNMjYsNjJIMjdWNjNIMjZ6TTI3LDYySDI4VjYzSDI3ek0yOCw2MkgyOVY2M0gyOHpNMzAsNjJIMzFWNjNIMzB6TTMxLDYySDMyVjYzSDMxek0zMiw2MkgzM1Y2M0gzMnpNMzQsNjJIMzVWNjNIMzR6TTM1LDYySDM2VjYzSDM1ek0zOCw2MkgzOVY2M0gzOHpNMzksNjJINDBWNjNIMzl6TTQwLDYySDQxVjYzSDQwek00Miw2Mkg0M1Y2M0g0MnpNNDMsNjJINDRWNjNINDN6TTQ0LDYySDQ1VjYzSDQ0ek00Niw2Mkg0N1Y2M0g0NnpNNDcsNjJINDhWNjNINDd6TTUxLDYySDUyVjYzSDUxek01Miw2Mkg1M1Y2M0g1MnpNNTMsNjJINTRWNjNINTN6TTU2LDYySDU3VjYzSDU2ek01Nyw2Mkg1OFY2M0g1N3pNNTgsNjJINTlWNjNINTh6TTU5LDYySDYwVjYzSDU5ek02Myw2Mkg2NFY2M0g2M3pNMyw2M0g0VjY0SDN6TTQsNjNINVY2NEg0ek01LDYzSDZWNjRINXpNNiw2M0g3VjY0SDZ6TTcsNjNIOFY2NEg3ek04LDYzSDlWNjRIOHpNOSw2M0gxMFY2NEg5ek0xMSw2M0gxMlY2NEgxMXpNMTIsNjNIMTNWNjRIMTJ6TTEzLDYzSDE0VjY0SDEzek0xOSw2M0gyMFY2NEgxOXpNMjEsNjNIMjJWNjRIMjF6TTI2LDYzSDI3VjY0SDI2ek0yNyw2M0gyOFY2NEgyN3pNMzAsNjNIMzFWNjRIMzB6TTMyLDYzSDMzVjY0SDMyek0zNCw2M0gzNVY2NEgzNHpNMzYsNjNIMzdWNjRIMzZ6TTM4LDYzSDM5VjY0SDM4ek0zOSw2M0g0MFY2NEgzOXpNNDAsNjNINDFWNjRINDB6TTQ2LDYzSDQ3VjY0SDQ2ek01MCw2M0g1MVY2NEg1MHpNNTEsNjNINTJWNjRINTF6TTUyLDYzSDUzVjY0SDUyek01Myw2M0g1NFY2NEg1M3pNNTQsNjNINTVWNjRINTR6TTU1LDYzSDU2VjY0SDU1ek01Niw2M0g1N1Y2NEg1NnpNNTgsNjNINTlWNjRINTh6TTU5LDYzSDYwVjY0SDU5ek02MCw2M0g2MVY2NEg2MHpNNjIsNjNINjNWNjRINjJ6TTYzLDYzSDY0VjY0SDYzeiIgZmlsbD0iIzAwMDAwMCIgZmlsbC1vcGFjaXR5PSIxIiBmaWxsLXJ1bGU9Im5vbnplcm8iIHN0cm9rZT0ibm9uZSIvPjwvc3ZnPg==" alt="QR code com o contacto de António Ednalvo" width="180" height="180"><p data-contact-i18n="qr_caption">Aponta a câmara para guardar o contacto.</p></div>
+  </dialog>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="footer-logo" href="#top">ednalvo<i>.</i></a>
       <p>© <span id="year">2026</span> António Ednalvo Mário Matsinhe</p>
-      <p>Made with curiosity · Maputo, Mozambique</p>
-      <a class="footer-top-link" href="#top">Back to top ↑</a>
+      <div class="footer-links">
+        <a href="aulas/index.html" data-i18n="footer_classes">Aulas de Inglês</a>
+        <a href="mailto:ednalvo@novaeratio.com">Email</a>
+      </div>
+      <a class="footer-top" href="#top" data-i18n="footer_top">Voltar ao topo ↑</a>
     </div>
   </footer>
 
   <script>
-    // Keep the copyright year current automatically; falls back cleanly to 2026 without JS.
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+    const closeMenu = () => {
+      navLinks.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.textContent = "☰";
+    };
+    menuButton.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.textContent = open ? "×" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && navLinks.classList.contains("open")) closeMenu();
+    });
+
+    const translations = {
+      pt: {
+        title: "Ednalvo — António Ednalvo Mário Matsinhe",
+        nav_what: "O que faço",
+        nav_classes: "Aulas",
+        nav_projects: "Projectos",
+        nav_socials: "Redes",
+        nav_cta: "Olá!",
+        hero_eyebrow: "Estudante · Professor · Curioso · Maputo, Moçambique",
+        hero_title: 'Olá, sou o<br><span class="hl">António</span><br><span class="hl">Ednalvo.</span>',
+        hero_copy: "Estudante de engenharia electrónica e professor de inglês em Maputo. A construir sistemas, a ensinar línguas e a perceber como as coisas funcionam.",
+        pill_1: "Engenharia Electrónica",
+        pill_2: "Ensino de Inglês ↗",
+        pill_3: "Código & Ideias",
+        pill_4: "Educação em Línguas",
+        hero_btn1: "Vamos conversar",
+        hero_btn2: "Aulas de inglês",
+        floating_tag: "Engenharia<br>&amp; Inglês",
+        stamp_text: "MAPUTO, MZ · ESTUDANTE & PROFESSOR · ",
+        what_index: "01 / O que eu faço",
+        c1_badge: "01 · Engenharia Electrónica",
+        c1_title: "Circuitos & Sistemas",
+        c1_desc: "Estudante na Universidade Pedagógica de Maputo (5.º ano, Telecomunicações). A explorar electrónica, microcontroladores e computação.",
+        c2_badge: "02 · Ensino de Inglês",
+        c2_title: "Aulas Práticas de Inglês",
+        c2_desc: "Estudante de Ensino de Inglês na UEM. Ajudo alunos a ganhar confiança para falar inglês na vida real através de aulas online ao vivo.",
+        c2_link: "Ver aulas e horários ↗",
+        c3_badge: "03 · Curiosidade & Projectos",
+        c3_title: "Ideias & Aprendizagem",
+        c3_desc: "A construir projectos, a ler sobre linguística e a explorar como as pessoas comunicam, aprendem e transformam ideias em acção.",
+        proj_index: "02 / Projectos",
+        proj_title: "As ideias são melhores quando postas em prática.",
+        proj_intro: "Duas direcções contínuas onde aprendizagem, comunicação e sistemas práticos se encontram.",
+        novae_desc: "Uma iniciativa para transformar ideias em acção.",
+        nerd_desc: "Uma comunidade para geeks, tecnologia, ideias e tudo o que vale a pena explorar.",
+        nerd_slogan: "For geeks. About geeks. By geeks.",
+        soc_index: "03 / Redes Sociais",
+        soc_title: "Encontra-me noutros sítios.",
+        soc_intro: "Acompanha o trabalho, as experiências e o que estou a explorar neste momento. Escolhe uma plataforma para visitar o perfil.",
+        soc_note: "Os perfis abrem num novo separador. O texto do handle serve para identificação.",
+        footer_classes: "Aulas de Inglês",
+        footer_top: "Voltar ao topo ↑"
+      },
+      en: {
+        title: "Ednalvo — António Ednalvo Mário Matsinhe",
+        nav_what: "What I do",
+        nav_classes: "Classes",
+        nav_projects: "Projects",
+        nav_socials: "Socials",
+        nav_cta: "Say hello",
+        hero_eyebrow: "Student · Teacher · Curious human · Maputo, Mozambique",
+        hero_title: 'Hi, I’m<br><span class="hl">António</span><br><span class="hl">Ednalvo.</span>',
+        hero_copy: "Electronic engineering student and English teacher based in Maputo. Building systems, teaching languages, and figuring things out.",
+        pill_1: "Electronic Engineering",
+        pill_2: "English Teaching ↗",
+        pill_3: "Tinkering & Code",
+        pill_4: "Language Education",
+        hero_btn1: "Let's talk",
+        hero_btn2: "English classes",
+        floating_tag: "Engineering<br>&amp; English",
+        stamp_text: "MAPUTO, MZ · STUDENT & TEACHER · ",
+        what_index: "01 / What I do",
+        c1_badge: "01 · Electronic Engineering",
+        c1_title: "Studying Circuits & Systems",
+        c1_desc: "Fifth-year student at Universidade Pedagógica de Maputo (Telecommunications). Exploring electronics, microcontrollers, and computing.",
+        c2_badge: "02 · English Teaching",
+        c2_title: "Practical English Classes",
+        c2_desc: "English Language Teaching student at UEM. Helping learners build confidence to speak English for real life with live online classes.",
+        c2_link: "See classes & schedule ↗",
+        c3_badge: "03 · Curiosity & Tinkering",
+        c3_title: "Projects & Learning",
+        c3_desc: "Building software, reading about linguistics, and exploring how people communicate, learn, and turn ideas into action.",
+        proj_index: "02 / Projects",
+        proj_title: "Ideas are better when put to work.",
+        proj_intro: "A couple of ongoing directions where learning, communication, and practical systems meet.",
+        novae_desc: "A venture for turning ideas into action.",
+        nerd_desc: "A community for geeks, technology, ideas, and everything worth nerding out about.",
+        nerd_slogan: "For geeks. About geeks. By geeks.",
+        soc_index: "03 / Socials",
+        soc_title: "Find me elsewhere.",
+        soc_intro: "Follow the work, the experiments, and whatever I'm currently exploring. Choose a platform to visit the profile.",
+        soc_note: "Profiles open in a new tab. Handle text is shown for identification.",
+        footer_classes: "English Classes",
+        footer_top: "Back to top ↑"
+      }
+    };
+
+    const stampTextEl = document.getElementById("stampText");
+    const langBtns = document.querySelectorAll(".lang-btn");
+    function setLanguage(lang) {
+      const t = translations[lang];
+      document.documentElement.lang = lang;
+      if (t.title) document.title = t.title;
+      if (stampTextEl && t.stamp_text) stampTextEl.textContent = t.stamp_text;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.textContent = t[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const key = el.getAttribute("data-i18n-html");
+        if (t[key]) el.innerHTML = t[key];
+      });
+      langBtns.forEach(btn => {
+        const active = btn.dataset.lang === lang;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+      try { localStorage.setItem("ednalvo_lang", lang); } catch(e) {}
+    }
+
+    langBtns.forEach(btn => btn.addEventListener("click", () => setLanguage(btn.dataset.lang)));
+    try {
+      const saved = localStorage.getItem("ednalvo_lang");
+      if (saved && translations[saved]) setLanguage(saved);
+    } catch(e) {}
   </script>
+  <script src="home.js" defer></script>
+  <script src="extras.js" defer></script>
+  <script src="corner.js" defer></script>
+  <script src="ultimate.js" defer></script>
+  <script src="lab.js" defer></script>
 </body>
 </html>
